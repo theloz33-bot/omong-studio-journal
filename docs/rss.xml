@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 28 Nov 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>A Style Sheet for Repeat Clients: Keeping Every AI Video Job in the Same Look</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-repeat-client-style-sheet/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-repeat-client-style-sheet/</guid>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>The second job for a client is where AI video drifts: a slightly different character, a new voice, captions in another font. A short style sheet kept per client, with locked references, prompt fragments, voice settings and caption rules, makes the tenth video look like it came from the same studio as the first.</description>
+  </item>
   <item>
     <title>The Brief Before the First Generation: A One-Page Intake for AI Video Jobs</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-client-brief-intake/</link>
