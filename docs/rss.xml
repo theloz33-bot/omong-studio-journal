@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 29 Nov 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Before You Hit Send: A Pre-Delivery QC Pass for AI Video Cuts</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-pre-delivery-qc-pass/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-pre-delivery-qc-pass/</guid>
+    <pubDate>Mon, 30 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Most notes a client sends back on an AI video are things you could have caught yourself: a hand that melts for six frames, a mispronounced product name, a caption hidden under the app's buttons. A fixed quality-control pass, run in the same order on every cut before it leaves your machine, catches them while they are still cheap to fix.</description>
+  </item>
   <item>
     <title>A Style Sheet for Repeat Clients: Keeping Every AI Video Job in the Same Look</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-repeat-client-style-sheet/</link>
