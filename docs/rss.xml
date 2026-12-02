@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>One Job, Three Shapes: Planning AI Video Shots for 9:16, 1:1 and 16:9 Deliverables</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-multi-aspect-ratio-deliverables/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-multi-aspect-ratio-deliverables/</guid>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>When a client wants the same AI video as a vertical short, a square post and a widescreen version, the shape of every shot is decided at generation. Deciding the formats before the first prompt, and framing for the tightest crop, saves regenerating half the job at the end.</description>
+  </item>
   <item>
     <title>The Frame Before the Play Button: Choosing Cover Frames for AI Short-Form Videos</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-short-form-cover-frame/</link>
