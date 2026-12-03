@@ -1,1 +1,203 @@
-$file:/workspace/omong_blog/omong-studio-journal/docs/rss.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Omong Studio</title>
+  <link>https://theloz33-bot.github.io/omong-studio-journal/</link>
+  <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
+  <language>en</language>
+  <lastBuildDate>Thu, 03 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Silent Shots, Real Room: Building an Ambience and Sound-Effects Layer for AI Video</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-sound-layer-ambience-sfx/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-sound-layer-ambience-sfx/</guid>
+    <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Generated shots often arrive silent, or with audio you would not ship. A thin layer of room tone, ambience and a few placed effects is what makes a cut of separate AI takes feel like one place, and it is easier to plan per shot than to patch at the end.</description>
+  </item>
+  <item>
+    <title>One Job, Three Shapes: Planning AI Video Shots for 9:16, 1:1 and 16:9 Deliverables</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-multi-aspect-ratio-deliverables/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-multi-aspect-ratio-deliverables/</guid>
+    <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>When a client wants the same AI video as a vertical short, a square post and a widescreen version, the shape of every shot is decided at generation. Deciding the formats before the first prompt, and framing for the tightest crop, saves regenerating half the job at the end.</description>
+  </item>
+  <item>
+    <title>The Frame Before the Play Button: Choosing Cover Frames for AI Short-Form Videos</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-short-form-cover-frame/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-short-form-cover-frame/</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>The cover frame is the one image of your short that people see before they decide to watch, and with generated footage it is often left to chance. Choosing it on purpose, from a shot you planned for it, is a small step that sits between a finished cut and a published one.</description>
+  </item>
+  <item>
+    <title>Before You Hit Send: A Pre-Delivery QC Pass for AI Video Cuts</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-pre-delivery-qc-pass/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-pre-delivery-qc-pass/</guid>
+    <pubDate>Mon, 30 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Most notes a client sends back on an AI video are things you could have caught yourself: a hand that melts for six frames, a mispronounced product name, a caption hidden under the app's buttons. A fixed quality-control pass, run in the same order on every cut before it leaves your machine, catches them while they are still cheap to fix.</description>
+  </item>
+  <item>
+    <title>A Style Sheet for Repeat Clients: Keeping Every AI Video Job in the Same Look</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-repeat-client-style-sheet/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-repeat-client-style-sheet/</guid>
+    <pubDate>Sun, 29 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>The second job for a client is where AI video drifts: a slightly different character, a new voice, captions in another font. A short style sheet kept per client, with locked references, prompt fragments, voice settings and caption rules, makes the tenth video look like it came from the same studio as the first.</description>
+  </item>
+  <item>
+    <title>The Brief Before the First Generation: A One-Page Intake for AI Video Jobs</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-client-brief-intake/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-client-brief-intake/</guid>
+    <pubDate>Sat, 28 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Most wasted generations on an AI video job trace back to a question nobody asked before the first prompt. A one-page intake covering purpose, platform and format, must-show items, voice and music, references and approvals turns a loose request into something you can quote, prompt and deliver.</description>
+  </item>
+  <item>
+    <title>One Folder per Job: Project Structure, Backups and a Handover Archive for AI Video Work</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-project-folder-backup-archive/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-project-folder-backup-archive/</guid>
+    <pubDate>Fri, 27 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>AI video jobs scatter files across generation sites, download folders and editors. One fixed folder per job, a naming rule, a backup routine with an off-site copy and a closing archive keep every shot, voice line and delivery findable long after the invoice is paid.</description>
+  </item>
+  <item>
+    <title>Two Revision Rounds, Not Ten: Scoping Client Feedback on AI Video Jobs</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-revision-rounds-feedback/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-revision-rounds-feedback/</guid>
+    <pubDate>Thu, 26 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>On an AI video job, every vague note costs a fresh batch of generations. A written revision scope, a timecoded feedback sheet and a clear line between a fix and a change keep a fifteen-second ad from turning into a month of rounds.</description>
+  </item>
+  <item>
+    <title>Regenerating an AI Shot Six Months Later: A Generation Log, a Naming Rule and What to Record</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-generation-log-regenerate-shots/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-generation-log-regenerate-shots/</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>A client asks for the same shot with a different product colour, and nobody knows which prompt, model or reference made it. A one-row-per-take generation log and a file name that points back to it turn that from a guessing game into a ten-minute job.</description>
+  </item>
+  <item>
+    <title>One Vertical Ad, Two Languages: Localising Captions and Voiceover Without Re-Cutting the Picture</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/localise-vertical-ad-captions-voiceover/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/localise-vertical-ad-captions-voiceover/</guid>
+    <pubDate>Tue, 24 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>A client approves the Korean cut and then asks for English. The picture should not move. A per-line sheet, a reading-speed budget for each language and a delivery package built around a silent master keep it that way.</description>
+  </item>
+  <item>
+    <title>Activation in Seven Days: The One Event, the Funnel Maths and the Churn Interview</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/saas-first-seven-days-activation/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/saas-first-seven-days-activation/</guid>
+    <pubDate>Mon, 23 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Product</category>
+    <description>Sign-ups arrive every day and the product is empty by week three. The fix is not a longer tour: it is one activation event, a median time to value, four emails with one action each — and the maths that says how many paying customers that is worth.</description>
+  </item>
+  <item>
+    <title>A Product Page for a Digital Download: Eight Sections, Eighteen Objections and the Test Maths</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/product-page-sections-objections-test-maths/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/product-page-sections-objections-test-maths/</guid>
+    <pubDate>Sun, 22 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Product</category>
+    <description>A listing with views and no sales is usually answering the wrong question, in the wrong order. Eight sections in the order a buyer asks them, the objections that block a $19 download, and the sample size a test needs before it can tell you anything.</description>
+  </item>
+  <item>
+    <title>Matching Colour Across AI Shots: Measure Four Numbers, Grade in Two Passes, Then Apply the Look</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-shot-color-match-look/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-shot-color-match-look/</guid>
+    <pubDate>Sat, 21 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Six AI clips cut together can look like footage from six cameras. The fix is not a better LUT — it is measuring four numbers per clip and grading in the right order, so one look survives a whole series.</description>
+  </item>
+  <item>
+    <title>What a 15-Second Ad Costs to Make Alone: Hours, a Rate Floor and a Quote That Holds</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/15-second-ad-cost-quote-sheet/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/15-second-ad-cost-quote-sheet/</guid>
+    <pubDate>Fri, 20 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Product</category>
+    <description>Two quotes for the same 15-second vertical ad can differ by ten times and both be honest. What separates them is whether the person quoting knows where the hours go — so here are the hours, the rate floor they imply, and the six lines a quote needs before it leaves your desk.</description>
+  </item>
+  <item>
+    <title>What One Workflow Run Really Costs: Run-Cost Math, Retry Budgets and Rate-Limit Guardrails in n8n, Make and Zapier</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/workflow-run-cost-retry-rate-limits/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/workflow-run-cost-retry-rate-limits/</guid>
+    <pubDate>Thu, 19 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Automation</category>
+    <description>Two workflows that do the same job can cost ten times different amounts, and both can fail at 3am without telling anyone. The billing unit each platform counts, the retry window it gives you, and the guardrails that make a run safe to leave on.</description>
+  </item>
+  <item>
+    <title>Editing 9:16 Shorts for Retention: the Hook Frame, Caption Rhythm and the Loop Point</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/9-16-short-form-retention-editing/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/9-16-short-form-retention-editing/</guid>
+    <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>A vertical short is lost or kept in the first 1.5 seconds and at the last 1.5. Everything between them is caption rhythm and cut cadence — three things you can set before the first render.</description>
+  </item>
+  <item>
+    <title>AI Talking Heads That Don't Slip: Lip-Sync Timing, Jaw Artifacts and Three Failure Modes</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-talking-head-lip-sync/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-talking-head-lip-sync/</guid>
+    <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Lip-sync does not fail all at once. It drifts four frames over eight seconds, or the jaw walks through the teeth on the first plosive. Both are fixable before the render.</description>
+  </item>
+  <item>
+    <title>Thirty Vertical Videos a Month From One Spreadsheet: a Batch Pipeline That Survives Week Three</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/batch-vertical-video-pipeline/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/batch-vertical-video-pipeline/</guid>
+    <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Automation</category>
+    <description>Daily uploads do not fail on day one. They fail on day nineteen, when the script, the voice file and the shot folder stop matching. One spreadsheet column fixes that.</description>
+  </item>
+  <item>
+    <title>Packaging a Digital Kit for Gumroad: File Structure, a Price Ladder and Delivery That Refunds Itself</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/gumroad-digital-kit-packaging/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/gumroad-digital-kit-packaging/</guid>
+    <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Product</category>
+    <description>A prompt pack is not a product until a stranger can open the ZIP and know what to do in ninety seconds. The structure, the price steps and the listing copy that does the selling.</description>
+  </item>
+  <item>
+    <title>Suno Stems for a 60-Second Ad: Generate the Bed, Split It, Cut Picture to the Beat</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/suno-stems-60-second-commercial/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/suno-stems-60-second-commercial/</guid>
+    <pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Music Video</category>
+    <description>A commercial bed is not a song with thirty seconds deleted. Generate it in sections, split it into stems, and rebuild sixty seconds whose cuts land on the beat — not near it.</description>
+  </item>
+  <item>
+    <title>Mastering Audio for Faceless YouTube and AI Podcasts: LUFS Targets, Chain Order and a Per-Line Voiceover Workflow</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/faceless-podcast-audio-mastering-lufs/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/faceless-podcast-audio-mastering-lufs/</guid>
+    <pubDate>Tue, 17 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Audio</category>
+    <description>A faceless channel is an audio product with pictures attached. Four numbers keep forty episodes at the same level, and one chain order keeps the voice sounding like the same show.</description>
+  </item>
+  <item>
+    <title>Building a Cinematic AI Music Video Pipeline in 2026: Audio, Visuals &amp; Voiceover Timing</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/cinematic-ai-music-video-pipeline/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/cinematic-ai-music-video-pipeline/</guid>
+    <pubDate>Mon, 16 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Music Video</category>
+    <description>Most AI music videos are cut to a storyboard that has nothing to do with the song. Start from the timecode map instead, and every other stage gets shorter.</description>
+  </item>
+  <item>
+    <title>How to Keep AI Characters Consistent Across 9:16 Short-Form Episodes (3-View Sheets &amp; Motion Transfer)</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/consistent-ai-characters-9-16-short-form/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/consistent-ai-characters-9-16-short-form/</guid>
+    <pubDate>Mon, 16 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Character Consistency</category>
+    <description>The face starts drifting by episode three. A three-view character sheet, a frozen descriptor block, and one action per clip are what held a nine-episode vertical series together.</description>
+  </item>
+  <item>
+    <title>Shipping Solo-Creator Micro-Tools Fast: Why Single-File Offline HTML Apps Win</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/single-file-offline-html-apps/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/single-file-offline-html-apps/</guid>
+    <pubDate>Mon, 16 Nov 2026 09:00:00 +0000</pubDate>
+    <category>Micro-Tools</category>
+    <description>One HTML file, no build step, no server, no login. For a solo creator selling small tools, that constraint is not a limitation — it is the whole product advantage.</description>
+  </item>
+</channel>
+</rss>

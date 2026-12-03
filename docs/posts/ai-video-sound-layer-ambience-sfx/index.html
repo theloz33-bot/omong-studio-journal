@@ -1,1 +1,154 @@
-$file:/workspace/omong_blog/omong-studio-journal/docs/posts/ai-video-sound-layer-ambience-sfx/index.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Shots, Real Room: Building an Ambience and Sound-Effects Layer for AI Video · Omong Studio</title>
+<meta name="description" content="How to add sound to AI video: room tone under every shot, ambience per location, sound effects placed on visible actions, keeping it under the voice and music, and a sound-layer checklist.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-sound-layer-ambience-sfx/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Silent Shots, Real Room: Building an Ambience and Sound-Effects Layer for AI Video · Omong Studio">
+<meta property="og:description" content="How to add sound to AI video: room tone under every shot, ambience per location, sound effects placed on visible actions, keeping it under the voice and music, and a sound-layer checklist.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-sound-layer-ambience-sfx/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Silent Shots, Real Room: Building an Ambience and Sound-Effects Layer for AI Video · Omong Studio">
+<meta name="twitter:description" content="How to add sound to AI video: room tone under every shot, ambience per location, sound effects placed on visible actions, keeping it under the voice and music, and a sound-layer checklist.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-03">
+<meta property="article:modified_time" content="2026-12-03">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Silent Shots, Real Room: Building an Ambience and Sound-Effects Layer for AI Video", "description": "How to add sound to AI video: room tone under every shot, ambience per location, sound effects placed on visible actions, keeping it under the voice and music, and a sound-layer checklist.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-sound-layer-ambience-sfx/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "sound design, ambience, sound effects, room tone, AI video, audio, workflow", "wordCount": 1282}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does narration fit?", "acceptedAnswer": {"@type": "Answer", "text": "Narration sits on top of everything. Generate it per line with one saved voice, so the narrator sounds the same from the first shot to the last. ElevenLabs with a saved voice handles that, and per-line exports make it easy to slide a line a few frames to clear a sound effect."}}, {"@type": "Question", "name": "Does every AI video need a sound layer?", "acceptedAnswer": {"@type": "Answer", "text": "Not every one. A music-led edit with no voice and fast cuts may only need room tone under quiet moments. But any cut with pauses, dialogue or visible physical actions usually benefits from at least room tone and one ambience bed, because silence between takes is what makes separate generations feel separate."}}, {"@type": "Question", "name": "How do I keep the sound consistent when shots are regenerated?", "acceptedAnswer": {"@type": "Answer", "text": "Log the sound per shot, the same way you log prompts. If a shot is regenerated, its timing changes, and effects placed on the old take will drift. Recording which bed and which effects belong to each shot in the generation log makes it quick to re-place them on the new take."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>Silent Shots, Real Room: Building an Ambience and Sound-Effects Layer for AI Video</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>When AI shots arrive silent or with unusable audio, build the sound in layers: continuous room tone, one ambience bed per location, effects only on actions the viewer can see, all placed under the voice and music, and logged per shot so the mix can be rebuilt.</p></aside>
+    <p class="meta"><time datetime="2026-12-03">December 3, 2026</time> · 6 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#why-a-silent-cut-feels-wrong">Why a silent cut feels wrong</a><a href="#think-in-four-layers">Think in four layers</a><a href="#room-tone-never-leave-digital-silence">Room tone: never leave digital silence</a><a href="#ambience-one-bed-per-location">Ambience: one bed per location</a><a href="#spot-effects-only-what-the-viewer-can-see">Spot effects: only what the viewer can see</a><a href="#where-does-narration-fit">Where does narration fit?</a><a href="#does-every-ai-video-need-a-sound-layer">Does every AI video need a sound layer?</a><a href="#how-do-i-keep-the-sound-consistent-when-shots-are-regenerated">How do I keep the sound consistent when shots are regenerated?</a><a href="#planning-sound-at-the-shot-list-stage">Planning sound at the shot-list stage</a><a href="#sound-layer-checklist">Sound-layer checklist</a></div></details>
+  <div class="prose">
+    <p class="lede">The picture is approved. Every shot looks right. Then you play the cut with the music muted and hear nothing at all between the voice lines: no air, no footsteps, no door when the door closes. With the music back on it is less obvious, but the cut still feels like a row of separate clips rather than one scene.</p>
+<p>Generated video often arrives without usable sound. Some takes are silent; others come with audio that does not match the picture or changes from one take to the next. Either way, the sound of the scene is something you build in the edit. This post is about building it in a few predictable layers instead of patching gaps at the end.</p>
+<h2 id="why-a-silent-cut-feels-wrong">Why a silent cut feels wrong</h2>
+<p>Real recordings are never fully silent. Even a quiet room has a faint, steady sound, and every location has its own background: traffic, wind, a fridge, a crowd. Viewers rarely notice that background, but they notice when it disappears. A hard cut from one silent AI take to another can feel like a jump even when the pictures match, because nothing carries the ear across the cut.</p>
+<p>Music can hide some of this, but it cannot tell the viewer where they are. A small amount of the right background does that quietly.</p>
+<h2 id="think-in-four-layers">Think in four layers</h2>
+<p>It helps to separate the sound of a scene into layers that are placed and checked one at a time.</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>What it is</th><th>Where it goes</th></tr></thead><tbody><tr><td>Room tone</td><td>A continuous, very quiet background</td><td>Under the whole scene, across every cut</td></tr><tr><td>Ambience</td><td>The sound of the location</td><td>One bed per location, changing only when the place changes</td></tr><tr><td>Spot effects</td><td>Sounds tied to a visible action</td><td>On the frame where the action happens</td></tr><tr><td>Voice and music</td><td>Narration, dialogue and the score</td><td>On top, with everything else placed under them</td></tr></tbody></table></div>
+<p>Build from the bottom up. Room tone and ambience first, so the scene has a floor. Effects next, on the actions that need them. Voice and music last, because everything else is set relative to them.</p>
+<h2 id="room-tone-never-leave-digital-silence">Room tone: never leave digital silence</h2>
+<p>Room tone is the cheapest fix with the biggest effect. Lay one continuous track under the whole scene, at a level you only notice when it is switched off. It fills the gaps between voice lines, softens cuts between takes and makes later edits less obvious.</p>
+<p>Keep it continuous across cuts within a location; changing it at every edit brings the jump back.</p>
+<p>The <a href="/omong-studio-journal/posts/faceless-podcast-audio-mastering-lufs/">faceless podcast mastering post</a> has a table of where room tone, effects and beds sit relative to the voice. The same relationships work under picture.</p>
+<h2 id="ambience-one-bed-per-location">Ambience: one bed per location</h2>
+<p>Ambience tells the viewer where they are. Decide one bed for each location in the cut, not one per shot.</p>
+<ul><li><strong>Match the picture.</strong> A street at night should not sound like a busy daytime market.</li><li><strong>Change it only when the place changes.</strong> If three shots happen in the same café, they share one café bed running under all three.</li><li><strong>Cross-fade at location changes.</strong> A short overlap between two beds feels smoother than a hard switch, unless the edit is meant to jolt.</li><li><strong>Keep it under the words.</strong> Ambience that competes with narration is too loud, whatever it sounds like on its own.</li></ul>
+<p>For character series, keeping the same bed for a recurring location is part of continuity, just like the character's look. Write the chosen bed into the client's <a href="/omong-studio-journal/posts/ai-video-repeat-client-style-sheet/">style sheet</a> so the next episode sounds like the same place.</p>
+<h2 id="spot-effects-only-what-the-viewer-can-see">Spot effects: only what the viewer can see</h2>
+<p>Effects are where a sound layer usually goes wrong, by adding too much. A useful rule is to add an effect only for an action the viewer can see and would expect to hear: a door closing, a cup set down, a footstep that lands on a visible beat.</p>
+<ul><li><strong>Sync to the frame of contact,</strong> not the start of the movement. Step through the shot and place the sound where the hand meets the table.</li><li><strong>Skip what nobody would miss.</strong> A crowded layer makes the voice harder to follow.</li><li><strong>Watch for generated motion that is not physical.</strong> Some AI takes have hands or objects that move in ways no real sound would match. An effect drawn to that motion can make the problem more obvious; sometimes leaving it quiet is better.</li></ul>
+<p>The 40 BGM, SFX and voice prompts in the <a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">Podcast &amp; Faceless YouTube Audio Production Kit</a> are a starting point for generating beds and effects that fit together, and its episode log is a convenient place to note which sounds went where.</p>
+<h2 id="where-does-narration-fit">Where does narration fit?</h2>
+<p>Narration sits on top of everything. Generate it per line with one saved voice, so the narrator sounds the same from the first shot to the last. <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener" class="inline-tool">ElevenLabs</a> with a saved voice handles that, and per-line exports make it easy to slide a line a few frames to clear a sound effect.</p>
+<p>When an effect and a voice line land at the same moment, move the effect or lower it. The words carry the message; the effect is support. For music, the <a href="/omong-studio-journal/posts/suno-stems-60-second-commercial/">Suno stems post</a> explains how splitting the bed gives you room to drop parts out under voice and effects.</p>
+<h2 id="does-every-ai-video-need-a-sound-layer">Does every AI video need a sound layer?</h2>
+<p>Not every one. A music-led edit with no voice and fast cuts may only need room tone under quiet moments. But any cut with pauses, dialogue or visible physical actions usually benefits from at least room tone and one ambience bed, because silence between takes is what makes separate generations feel separate.</p>
+<h2 id="how-do-i-keep-the-sound-consistent-when-shots-are-regenerated">How do I keep the sound consistent when shots are regenerated?</h2>
+<p>Log the sound per shot, the same way you log prompts. If a shot is regenerated, its timing changes, and effects placed on the old take will drift. Recording which bed and which effects belong to each shot in the <a href="/omong-studio-journal/posts/ai-generation-log-regenerate-shots/">generation log</a> makes it quick to re-place them on the new take.</p>
+<h2 id="planning-sound-at-the-shot-list-stage">Planning sound at the shot-list stage</h2>
+<p>Sound is easier when it is in the plan from the start. Add two columns to the shot list: location bed and spot effects. The 15/30/45s shot-list builder in the <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> is one place to add them, and for product spots it keeps the sound of the product, a cap clicking or a box opening, next to the shot that shows it.</p>
+<p>Keep sound files in the job folder; the <a href="/omong-studio-journal/posts/ai-video-project-folder-backup-archive/">folder structure post</a> has a place for audio, so the mix can be opened again when a revision arrives.</p>
+<h2 id="sound-layer-checklist">Sound-layer checklist</h2>
+<ul class="checklist"><li class="todo">Cut played once with music muted to hear what is missing</li><li class="todo">Continuous room tone under every scene, no digital silence</li><li class="todo">One ambience bed per location, matched to time and weather</li><li class="todo">Cross-fades where the location changes</li><li class="todo">Effects only on visible actions, synced to the frame of contact</li><li class="todo">Nothing loud enough to mask a voice line</li><li class="todo">Beds and effects logged per shot for regenerated takes</li><li class="todo">Audio checked on phone speakers and headphones as part of the <a href="/omong-studio-journal/posts/ai-video-pre-delivery-qc-pass/">pre-delivery QC pass</a></li></ul>
+<p>A sound layer is mostly invisible when it works. Viewers will not mention the room tone or the café bed, but they will feel that the shots belong to the same place, and that is what turns a row of generations into a scene.</p>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-multi-aspect-ratio-deliverables/">One Job, Three Shapes: Planning AI Video Shots for 9:16, 1:1 and 16:9 Deliverables</a><span>Short-Form Production · 6 min</span></li><li><a href="/omong-studio-journal/posts/ai-short-form-cover-frame/">The Frame Before the Play Button: Choosing Cover Frames for AI Short-Form Videos</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#why-a-silent-cut-feels-wrong">Why a silent cut feels wrong</a></li><li class="lvl2"><a href="#think-in-four-layers">Think in four layers</a></li><li class="lvl2"><a href="#room-tone-never-leave-digital-silence">Room tone: never leave digital silence</a></li><li class="lvl2"><a href="#ambience-one-bed-per-location">Ambience: one bed per location</a></li><li class="lvl2"><a href="#spot-effects-only-what-the-viewer-can-see">Spot effects: only what the viewer can see</a></li><li class="lvl2"><a href="#where-does-narration-fit">Where does narration fit?</a></li><li class="lvl2"><a href="#does-every-ai-video-need-a-sound-layer">Does every AI video need a sound layer?</a></li><li class="lvl2"><a href="#how-do-i-keep-the-sound-consistent-when-shots-are-regenerated">How do I keep the sound consistent when shots are regenerated?</a></li><li class="lvl2"><a href="#planning-sound-at-the-shot-list-stage">Planning sound at the shot-list stage</a></li><li class="lvl2"><a href="#sound-layer-checklist">Sound-layer checklist</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>
