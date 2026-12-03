@@ -1,0 +1,1 @@
+$file:/workspace/omong_blog/omong-studio-journal/posts/2026-12-03-ai-video-sound-layer-ambience-sfx.md
