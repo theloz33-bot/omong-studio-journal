@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>From Script to Shot List: Breaking a 30-Second Script into Generatable AI Video Shots</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-script-to-shot-list/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-script-to-shot-list/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>A script is not something an AI video model can generate. Turning each line into shots with one action, one framing and a planned length is the step that decides how many generations a job needs and whether the cut will fit the voiceover.</description>
+  </item>
   <item>
     <title>Silent Shots, Real Room: Building an Ambience and Sound-Effects Layer for AI Video</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-sound-layer-ambience-sfx/</link>
