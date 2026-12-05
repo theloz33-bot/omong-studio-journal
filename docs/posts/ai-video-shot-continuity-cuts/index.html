@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shots That Cut Together: Screen Direction, Eyelines and Match Cuts for AI Video · Omong Studio</title>
+<meta name="description" content="How to make separately generated AI video shots cut together: keep screen direction, match eyelines, plan action and motion cuts, and check continuity on the timeline before regenerating.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-continuity-cuts/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shots That Cut Together: Screen Direction, Eyelines and Match Cuts for AI Video · Omong Studio">
+<meta property="og:description" content="How to make separately generated AI video shots cut together: keep screen direction, match eyelines, plan action and motion cuts, and check continuity on the timeline before regenerating.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-continuity-cuts/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shots That Cut Together: Screen Direction, Eyelines and Match Cuts for AI Video · Omong Studio">
+<meta name="twitter:description" content="How to make separately generated AI video shots cut together: keep screen direction, match eyelines, plan action and motion cuts, and check continuity on the timeline before regenerating.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:modified_time" content="2026-12-05">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Shots That Cut Together: Screen Direction, Eyelines and Match Cuts for AI Video", "description": "How to make separately generated AI video shots cut together: keep screen direction, match eyelines, plan action and motion cuts, and check continuity on the timeline before regenerating.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-continuity-cuts/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "continuity, editing, match cut, screen direction, AI video, shot list, workflow", "wordCount": 1256}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do AI shots jump when they are cut together?", "acceptedAnswer": {"@type": "Answer", "text": "Every generation starts from nothing but its prompt and references. A model has no idea which way the previous shot was moving, where the other character was standing, or what state the props were left in. If those things are not in the prompt, each shot makes its own choice, and the choices rarely agree."}}, {"@type": "Question", "name": "How do I check continuity before regenerating a shot?", "acceptedAnswer": {"@type": "Answer", "text": "Watch the shot in place on the timeline, with the shot before and after it, at full speed and with sound. A shot that looks wrong on its own may cut fine in context, and a shot that looks perfect alone may be the one that breaks the sequence. Only regenerate after you can name which rule the cut breaks: direction, eyeline, action, or state."}}, {"@type": "Question", "name": "What if a shot breaks continuity and cannot be regenerated?", "acceptedAnswer": {"@type": "Answer", "text": "Use a cutaway. A neutral insert, a reaction or a detail of the location placed between the two shots resets the viewer's sense of direction and state. This is what the cover shots in your shot list are for. Mirroring a clip horizontally is another option for a wrong direction, but it also flips any text, logos and asymmetric details, so check the whole frame before using it."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>Shots That Cut Together: Screen Direction, Eyelines and Match Cuts for AI Video</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>Separately generated AI shots cut together when the shot list fixes screen direction, eyeline and the action each shot starts and ends on before any prompt is written, and when every questionable cut is judged on the timeline next to its neighbours rather than as a single clip.</p></aside>
+    <p class="meta"><time datetime="2026-12-05">December 5, 2026</time> · 6 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#why-do-ai-shots-jump-when-they-are-cut-together">Why do AI shots jump when they are cut together?</a><a href="#rule-1-keep-screen-direction">Rule 1: Keep screen direction</a><a href="#rule-2-match-eyelines-in-conversations">Rule 2: Match eyelines in conversations</a><a href="#rule-3-decide-where-each-shot-starts-and-ends">Rule 3: Decide where each shot starts and ends</a><a href="#rule-4-track-props-and-states">Rule 4: Track props and states</a><a href="#rule-5-let-sound-carry-the-join">Rule 5: Let sound carry the join</a><a href="#how-do-i-check-continuity-before-regenerating-a-shot">How do I check continuity before regenerating a shot?</a><a href="#what-if-a-shot-breaks-continuity-and-cannot-be-regenerated">What if a shot breaks continuity and cannot be regenerated?</a><a href="#continuity-columns-to-add-to-the-shot-list">Continuity columns to add to the shot list</a><a href="#where-kits-fit">Where kits fit</a><a href="#the-habit-that-matters">The habit that matters</a></div></details>
+  <div class="prose">
+    <p class="lede">You have eight shots for a short ad, and each one looks right. The character walks well, the light is good, the product is sharp. Then you drop them on the timeline and the scene falls apart: she walks left in one shot and right in the next, looks up at someone who is standing beside her, and picks up a cup that was already in her hand.</p>
+<p>None of these are generation failures. Each clip was generated on its own, and nothing told the model what came before or after it. This post covers the few continuity rules that do most of the work, and where to write them down so they reach every prompt.</p>
+<h2 id="why-do-ai-shots-jump-when-they-are-cut-together">Why do AI shots jump when they are cut together?</h2>
+<p>Every generation starts from nothing but its prompt and references. A model has no idea which way the previous shot was moving, where the other character was standing, or what state the props were left in. If those things are not in the prompt, each shot makes its own choice, and the choices rarely agree.</p>
+<p>The fix is to decide those things once, in the shot list, and copy them into each prompt. If your shot list already has a row per shot, as described in <a href="/omong-studio-journal/posts/ai-video-script-to-shot-list/">the script-to-shot-list post</a>, continuity is a few extra columns.</p>
+<h2 id="rule-1-keep-screen-direction">Rule 1: Keep screen direction</h2>
+<p>Screen direction is the side of the frame a subject moves toward or faces. If a character leaves a shot moving to the right, the audience expects her to enter the next one moving to the right as well. Flip it and she appears to have turned around.</p>
+<ul><li><strong>Pick a direction for each journey.</strong> "Home to station: left to right" is enough. Write it in the notes column for every shot in that journey.</li><li><strong>Put it in the prompt in plain words.</strong> "Walking from frame left to frame right" is clearer to most models than a vague "walking down the street".</li><li><strong>Change direction on screen, not between shots.</strong> If the story needs her to turn back, show the turn, or cut away to a neutral shot first.</li></ul>
+<p>A head-on or straight-away shot, where the subject moves toward or away from the camera, is neutral. It is a useful bridge when you need to change direction between two sections.</p>
+<h2 id="rule-2-match-eyelines-in-conversations">Rule 2: Match eyelines in conversations</h2>
+<p>When two people talk in separate shots, one should look slightly to one side of the lens and the other toward the opposite side, so that they seem to look at each other across the cut. If both look the same way, they appear to be talking to someone off screen.</p>
+<p>Draw a simple floor plan: where each person stands and where the camera is for each shot. Keep every camera position on one side of the line between the two characters. Then the prompt for each close-up states which side of frame the person is looking toward, and whether they are looking up or down at the other.</p>
+<p>For recurring characters, keep the eyeline notes next to the character reference in the same row.</p>
+<h2 id="rule-3-decide-where-each-shot-starts-and-ends">Rule 3: Decide where each shot starts and ends</h2>
+<p>A cut on action, where one shot ends partway through a movement and the next shot finishes it, hides the join better than a cut between two still moments. For that to work, the outgoing shot and the incoming shot have to agree on the movement.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Starts on</th><th>Ends on</th><th>Direction</th><th>Cut type</th></tr></thead><tbody><tr><td>4</td><td>Hand reaching for door</td><td>Door half open</td><td>Left to right</td><td>Cut on action</td></tr><tr><td>5</td><td>Door half open</td><td>Character steps through</td><td>Left to right</td><td>Cut on action</td></tr><tr><td>6</td><td>Street, empty</td><td>Character enters frame</td><td>Left to right</td><td>Straight cut</td></tr></tbody></table></div>
+<p>The table is an example layout. The point is that row 4 ends where row 5 begins, and both rows say so. When you write the prompts, describe the starting pose of each shot as well as the action, and generate a little extra at the head and tail so there is room to find the exact cut frame.</p>
+<h2 id="rule-4-track-props-and-states">Rule 4: Track props and states</h2>
+<p>Small things break continuity fastest: a cup that changes hands, a coat that is open in one shot and buttoned in the next, a screen that is lit and then dark. Add a short "state" note to each row: what is in the character's hands, what they are wearing and how, and any prop that has changed since the last shot.</p>
+<p>If you keep a generation log, as in <a href="/omong-studio-journal/posts/ai-generation-log-regenerate-shots/">the generation log post</a>, record the state note alongside the prompt. When a shot has to be regenerated later, the state comes with it.</p>
+<h2 id="rule-5-let-sound-carry-the-join">Rule 5: Let sound carry the join</h2>
+<p>A cut that is slightly rough in picture often feels fine when the sound runs across it. Letting the ambience of the next shot start a moment early, or letting a line of dialogue continue over the cut, gives the viewer one continuous event instead of two clips.</p>
+<p>This is also why the voiceover should be timed before shots are generated. A scratch read in <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener" class="inline-tool">ElevenLabs</a> tells you where the line breaks fall, and cut points placed on those breaks or deliberately across them are easier to plan than cuts placed by guesswork. For bed and voice prompts and a mastering playbook to finish that layer, the <a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">Podcast &amp; Faceless YouTube Audio Production Kit</a> covers the audio side.</p>
+<h2 id="how-do-i-check-continuity-before-regenerating-a-shot">How do I check continuity before regenerating a shot?</h2>
+<p>Watch the shot in place on the timeline, with the shot before and after it, at full speed and with sound. A shot that looks wrong on its own may cut fine in context, and a shot that looks perfect alone may be the one that breaks the sequence. Only regenerate after you can name which rule the cut breaks: direction, eyeline, action, or state.</p>
+<h2 id="what-if-a-shot-breaks-continuity-and-cannot-be-regenerated">What if a shot breaks continuity and cannot be regenerated?</h2>
+<p>Use a cutaway. A neutral insert, a reaction or a detail of the location placed between the two shots resets the viewer's sense of direction and state. This is what the cover shots in your shot list are for. Mirroring a clip horizontally is another option for a wrong direction, but it also flips any text, logos and asymmetric details, so check the whole frame before using it.</p>
+<h2 id="continuity-columns-to-add-to-the-shot-list">Continuity columns to add to the shot list</h2>
+<ul class="checklist"><li class="todo">Screen direction for every moving subject</li><li class="todo">Eyeline side, and up or down, for every close-up in a conversation</li><li class="todo">Starting pose and ending pose per shot</li><li class="todo">Cut type into the next shot</li><li class="todo">State note: hands, clothing, props</li><li class="todo">Cover shots marked for each sequence</li></ul>
+<h2 id="where-kits-fit">Where kits fit</h2>
+<p>For music-video and ad work, a prompt library organised by camera move makes it easier to keep framing and movement consistent across rows. The <a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">Cinematic AI MV &amp; Suno v6 Prompt Vault</a> is arranged that way. For product spots, the 15/30/45s shot-list builder in the <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> gives you a row structure to add these columns to.</p>
+<h2 id="the-habit-that-matters">The habit that matters</h2>
+<p>Continuity is a handful of decisions written into the shot list and copied into every prompt. Once direction, eyeline, start and end, and state are on the page, separate generations have a fair chance of reading as one scene, and the shots that still break are easy to name and redo.</p>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-script-to-shot-list/">From Script to Shot List: Breaking a 30-Second Script into Generatable AI Video Shots</a><span>Short-Form Production · 5 min</span></li><li><a href="/omong-studio-journal/posts/ai-video-sound-layer-ambience-sfx/">Silent Shots, Real Room: Building an Ambience and Sound-Effects Layer for AI Video</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#why-do-ai-shots-jump-when-they-are-cut-together">Why do AI shots jump when they are cut together?</a></li><li class="lvl2"><a href="#rule-1-keep-screen-direction">Rule 1: Keep screen direction</a></li><li class="lvl2"><a href="#rule-2-match-eyelines-in-conversations">Rule 2: Match eyelines in conversations</a></li><li class="lvl2"><a href="#rule-3-decide-where-each-shot-starts-and-ends">Rule 3: Decide where each shot starts and ends</a></li><li class="lvl2"><a href="#rule-4-track-props-and-states">Rule 4: Track props and states</a></li><li class="lvl2"><a href="#rule-5-let-sound-carry-the-join">Rule 5: Let sound carry the join</a></li><li class="lvl2"><a href="#how-do-i-check-continuity-before-regenerating-a-shot">How do I check continuity before regenerating a shot?</a></li><li class="lvl2"><a href="#what-if-a-shot-breaks-continuity-and-cannot-be-regenerated">What if a shot breaks continuity and cannot be regenerated?</a></li><li class="lvl2"><a href="#continuity-columns-to-add-to-the-shot-list">Continuity columns to add to the shot list</a></li><li class="lvl2"><a href="#where-kits-fit">Where kits fit</a></li><li class="lvl2"><a href="#the-habit-that-matters">The habit that matters</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>

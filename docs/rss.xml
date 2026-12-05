@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Shots That Cut Together: Screen Direction, Eyelines and Match Cuts for AI Video</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-continuity-cuts/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-continuity-cuts/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>AI shots that look great on their own often jump when placed side by side. Deciding screen direction, eyelines and cut points in the shot list, before generating, is what makes separate generations read as one scene.</description>
+  </item>
   <item>
     <title>From Script to Shot List: Breaking a 30-Second Script into Generatable AI Video Shots</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-script-to-shot-list/</link>
