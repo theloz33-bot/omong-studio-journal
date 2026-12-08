@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>One Move per Shot: Planning and Prompting Camera Movement in AI Video</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-camera-movement-one-move/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-camera-movement-one-move/</guid>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Camera movement in AI video works best when each shot gets one planned move with a clear start and end, written on the shot list before prompting. Mixed or vague moves are a common cause of warped backgrounds and shots that will not cut together.</description>
+  </item>
   <item>
     <title>Cutaways That Save the Edit: Planning Insert Shots and B-Roll for AI Video</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-cutaways-insert-shots/</link>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Move per Shot: Planning and Prompting Camera Movement in AI Video · Omong Studio</title>
+<meta name="description" content="How to plan and prompt camera movement for AI video: choose one move per shot, write it on the shot list, phrase it clearly in the prompt, keep moves consistent across a sequence and know when a locked-off shot is the better choice.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-camera-movement-one-move/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One Move per Shot: Planning and Prompting Camera Movement in AI Video · Omong Studio">
+<meta property="og:description" content="How to plan and prompt camera movement for AI video: choose one move per shot, write it on the shot list, phrase it clearly in the prompt, keep moves consistent across a sequence and know when a locked-off shot is the better choice.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-camera-movement-one-move/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One Move per Shot: Planning and Prompting Camera Movement in AI Video · Omong Studio">
+<meta name="twitter:description" content="How to plan and prompt camera movement for AI video: choose one move per shot, write it on the shot list, phrase it clearly in the prompt, keep moves consistent across a sequence and know when a locked-off shot is the better choice.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-08">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One Move per Shot: Planning and Prompting Camera Movement in AI Video", "description": "How to plan and prompt camera movement for AI video: choose one move per shot, write it on the shot list, phrase it clearly in the prompt, keep moves consistent across a sequence and know when a locked-off shot is the better choice.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-camera-movement-one-move/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "camera movement, AI video, prompting, shot list, cinematography", "wordCount": 1274}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does camera movement go wrong in AI video?", "acceptedAnswer": {"@type": "Answer", "text": "Most problems come from asking for too much at once. When a prompt combines several moves, the model has to decide how to blend them, and the blend is rarely what you pictured. Background details have to stay solid while the viewpoint changes, and the more the viewpoint changes, the more chances there are for a wall, a sign or a hand to drift."}}, {"@type": "Question", "name": "How long should a moving shot be?", "acceptedAnswer": {"@type": "Answer", "text": "As long as the shot list says, and no longer. Moving shots are where drift tends to build up, so plan them to the length the edit actually needs rather than generating long and trimming later. Timing comes from the voiceover: a scratch read per line, for example from a saved voice in ElevenLabs, tells you how long each shot has to hold before you prompt it. If a move needs more time than the line allows, slow the move or cut it, rather than stretching the shot."}}, {"@type": "Question", "name": "When should the camera stay still?", "acceptedAnswer": {"@type": "Answer", "text": "When the viewer has to read something. Product labels, on-screen text, a price, a face delivering an important line: all of these are easier to take in when the frame is steady. A locked-off shot is also the safer choice for any shot that has drifted on previous attempts. If a moving version keeps warping, try the same shot still, and move the energy into the cut instead."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>One Move per Shot: Planning and Prompting Camera Movement in AI Video</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>Give every AI video shot one planned camera move, or none, write it on the shot list with a reason, phrase it as a single clear instruction in the prompt, and check that neighbouring shots move in compatible ways before generating the batch.</p></aside>
+    <p class="meta"><time datetime="2026-12-08">December 8, 2026</time> · 6 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#why-does-camera-movement-go-wrong-in-ai-video">Why does camera movement go wrong in AI video?</a><a href="#step-1-choose-the-move-on-the-shot-list">Step 1: Choose the move on the shot list</a><a href="#step-2-phrase-the-move-as-one-clear-instruction">Step 2: Phrase the move as one clear instruction</a><a href="#step-3-start-from-an-approved-still">Step 3: Start from an approved still</a><a href="#step-4-check-moves-across-the-sequence">Step 4: Check moves across the sequence</a><a href="#how-long-should-a-moving-shot-be">How long should a moving shot be?</a><a href="#when-should-the-camera-stay-still">When should the camera stay still?</a><a href="#a-camera-movement-checklist">A camera movement checklist</a><a href="#where-kits-fit">Where kits fit</a><a href="#move-less-on-purpose">Move less, on purpose</a></div></details>
+  <div class="prose">
+    <p class="lede">The prompt asked for a slow push-in while the camera orbits the character and tilts up to the sky. The result does a bit of each, the background bends as it turns, and the shot ends somewhere nobody planned. It looks busy, it does not cut against the shot before it, and regenerating gives a different kind of busy.</p>
+<p>Camera movement is one of the easiest things to ask an AI video model for and one of the easiest things to overdo. This post covers a simple rule that keeps it under control: one move per shot, chosen on purpose, written down before you prompt.</p>
+<h2 id="why-does-camera-movement-go-wrong-in-ai-video">Why does camera movement go wrong in AI video?</h2>
+<p>Most problems come from asking for too much at once. When a prompt combines several moves, the model has to decide how to blend them, and the blend is rarely what you pictured. Background details have to stay solid while the viewpoint changes, and the more the viewpoint changes, the more chances there are for a wall, a sign or a hand to drift.</p>
+<p>The other common problem is vagueness. "Cinematic camera movement" or "dynamic shot" leaves the choice to the model, so you get a different move on every generation. That makes it hard to plan the edit, because you do not know whether the shot will push in, pull back or drift sideways until it arrives.</p>
+<h2 id="step-1-choose-the-move-on-the-shot-list">Step 1: Choose the move on the shot list</h2>
+<p>When you break the script into shots, as in <a href="/omong-studio-journal/posts/ai-video-script-to-shot-list/">the script-to-shot-list post</a>, add a column for camera movement. For each shot, write one move, or write "locked off" if the camera should stay still. Next to it, write why.</p>
+<div class="table-wrap"><table><thead><tr><th>Move</th><th>What it does for the viewer</th><th>Good for</th></tr></thead><tbody><tr><td>Locked off</td><td>Lets the action carry the shot</td><td>Product details, dialogue, anything that must stay readable</td></tr><tr><td>Push-in</td><td>Draws attention towards something</td><td>A reveal, a realisation, a key line</td></tr><tr><td>Pull-back</td><td>Shows more of the scene</td><td>Revealing where we are, ending a sequence</td></tr><tr><td>Pan or truck</td><td>Follows or reveals sideways</td><td>Following a walk, showing a row of things</td></tr><tr><td>Tilt</td><td>Reveals up or down</td><td>A tall object, a character standing up</td></tr><tr><td>Orbit</td><td>Shows a subject from changing angles</td><td>A hero product moment, used sparingly</td></tr></tbody></table></div>
+<p>If you cannot write a reason, the shot probably does not need a move. A locked-off shot is not a failure of ambition. In a short ad, a few still shots make the moving ones feel stronger.</p>
+<h2 id="step-2-phrase-the-move-as-one-clear-instruction">Step 2: Phrase the move as one clear instruction</h2>
+<p>Put the camera instruction in its own short sentence, separate from what the subject is doing. Name the move, its direction and its pace, and say where it starts and ends if that matters:</p>
+<ul><li>"Slow push-in from a medium shot to a close-up on her hands."</li><li>"Camera locked off. She lifts the cup and looks out of the window."</li><li>"Slow pan left following him along the shop counter."</li></ul>
+<p>Keep the subject's action simple when the camera moves. A walking character plus a tracking camera is already two things in motion. If the action also involves turning, picking something up and talking, consider splitting it into two shots, one moving and one still.</p>
+<p>Avoid words that hide several moves, such as "sweeping" or "dynamic", unless you are happy to accept whatever the model chooses. If the tool you use has separate camera controls, use those rather than describing the move in the prompt, and note the setting in your generation log so the shot can be repeated.</p>
+<h2 id="step-3-start-from-an-approved-still">Step 3: Start from an approved still</h2>
+<p>Camera moves behave better when the first frame is already right. Generate and approve the starting still, then animate from it, as described in <a href="/omong-studio-journal/posts/consistent-ai-characters-9-16-short-form/">the consistent characters post</a>. For a push-in, compose the still a little wider than the final framing you want, so the move has somewhere to go. For a pull-back, make sure the edges of the frame contain something worth revealing, or the model will have to invent it.</p>
+<p>For product shots, the product reference pack from <a href="/omong-studio-journal/posts/ai-product-video-reference-pack/">the reference pack post</a> matters even more when the camera moves, because a changing angle shows sides of the product that a still frame hides.</p>
+<h2 id="step-4-check-moves-across-the-sequence">Step 4: Check moves across the sequence</h2>
+<p>A good move in isolation can still fight the shots around it. Before generating the batch, read the camera column from top to bottom:</p>
+<ol><li><strong>Direction.</strong> If one shot pans left and the next pans right, the cut can feel like a jolt. Matching or continuing directions usually cut more smoothly.</li><li><strong>Pace.</strong> A fast move followed by a very slow one feels uneven unless the change is the point.</li><li><strong>Rhythm.</strong> Alternating moving and still shots gives the eye somewhere to rest.</li><li><strong>Screen direction.</strong> The rules in <a href="/omong-studio-journal/posts/ai-video-shot-continuity-cuts/">the shot continuity post</a> still apply. A camera move should not flip which side of the frame a character is facing between cuts.</li></ol>
+<p>If the shot plan has to go to a client before generating, <a href="https://gamma.app/" rel="nofollow sponsored noopener" class="inline-tool">Gamma</a> can turn the shot list, camera column included, into a short deck that is easier to approve than a spreadsheet.</p>
+<h2 id="how-long-should-a-moving-shot-be">How long should a moving shot be?</h2>
+<p>As long as the shot list says, and no longer. Moving shots are where drift tends to build up, so plan them to the length the edit actually needs rather than generating long and trimming later. Timing comes from the voiceover: a scratch read per line, for example from a saved voice in <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener" class="inline-tool">ElevenLabs</a>, tells you how long each shot has to hold before you prompt it. If a move needs more time than the line allows, slow the move or cut it, rather than stretching the shot.</p>
+<h2 id="when-should-the-camera-stay-still">When should the camera stay still?</h2>
+<p>When the viewer has to read something. Product labels, on-screen text, a price, a face delivering an important line: all of these are easier to take in when the frame is steady. A locked-off shot is also the safer choice for any shot that has drifted on previous attempts. If a moving version keeps warping, try the same shot still, and move the energy into the cut instead.</p>
+<h2 id="a-camera-movement-checklist">A camera movement checklist</h2>
+<ul class="checklist"><li class="todo">Every shot on the list has one move or "locked off"</li><li class="todo">Each move has a written reason</li><li class="todo">The camera instruction is a separate, specific sentence in the prompt</li><li class="todo">Subject action is simple when the camera moves</li><li class="todo">The starting still is approved and composed for the move</li><li class="todo">Directions and pace make sense from shot to shot</li><li class="todo">Camera settings are recorded in the generation log</li><li class="todo">Shots that must be read are locked off</li></ul>
+<h2 id="where-kits-fit">Where kits fit</h2>
+<p>The <a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">Cinematic AI MV &amp; Suno v6 Prompt Vault</a> organises its shot libraries by camera move, which makes it a quick starting point when filling in the camera column. For product spots, the <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> has a shot-list builder and lighting prompts that suit slow product moves and locked-off detail shots.</p>
+<h2 id="move-less-on-purpose">Move less, on purpose</h2>
+<p>Camera movement is a tool for directing attention, and like any tool it works best when it is used for a reason. Decide the move on the shot list, ask for it in one clear sentence, and let the still shots do their share of the work. The edit will be calmer, the shots will cut together, and the moves you keep will mean something.</p>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-cutaways-insert-shots/">Cutaways That Save the Edit: Planning Insert Shots and B-Roll for AI Video</a><span>Short-Form Production · 6 min</span></li><li><a href="/omong-studio-journal/posts/ai-product-video-reference-pack/">The Same Bottle in Every Shot: Building a Product Reference Pack for AI Video</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#why-does-camera-movement-go-wrong-in-ai-video">Why does camera movement go wrong in AI video?</a></li><li class="lvl2"><a href="#step-1-choose-the-move-on-the-shot-list">Step 1: Choose the move on the shot list</a></li><li class="lvl2"><a href="#step-2-phrase-the-move-as-one-clear-instruction">Step 2: Phrase the move as one clear instruction</a></li><li class="lvl2"><a href="#step-3-start-from-an-approved-still">Step 3: Start from an approved still</a></li><li class="lvl2"><a href="#step-4-check-moves-across-the-sequence">Step 4: Check moves across the sequence</a></li><li class="lvl2"><a href="#how-long-should-a-moving-shot-be">How long should a moving shot be?</a></li><li class="lvl2"><a href="#when-should-the-camera-stay-still">When should the camera stay still?</a></li><li class="lvl2"><a href="#a-camera-movement-checklist">A camera movement checklist</a></li><li class="lvl2"><a href="#where-kits-fit">Where kits fit</a></li><li class="lvl2"><a href="#move-less-on-purpose">Move less, on purpose</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>
