@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light from the Same Side: Keeping Lighting and Time of Day Consistent Across AI Video Shots · Omong Studio</title>
+<meta name="description" content="How to keep lighting consistent across AI video shots: write a lighting line for each scene, keep the key light on one side, fix time of day, reuse an approved lit still and check shadows before the batch.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-lighting-continuity/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Light from the Same Side: Keeping Lighting and Time of Day Consistent Across AI Video Shots · Omong Studio">
+<meta property="og:description" content="How to keep lighting consistent across AI video shots: write a lighting line for each scene, keep the key light on one side, fix time of day, reuse an approved lit still and check shadows before the batch.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-lighting-continuity/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Light from the Same Side: Keeping Lighting and Time of Day Consistent Across AI Video Shots · Omong Studio">
+<meta name="twitter:description" content="How to keep lighting consistent across AI video shots: write a lighting line for each scene, keep the key light on one side, fix time of day, reuse an approved lit still and check shadows before the batch.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Light from the Same Side: Keeping Lighting and Time of Day Consistent Across AI Video Shots", "description": "How to keep lighting consistent across AI video shots: write a lighting line for each scene, keep the key light on one side, fix time of day, reuse an approved lit still and check shadows before the batch.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-lighting-continuity/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "lighting, AI video, continuity, prompting, cinematography", "wordCount": 1279}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does lighting change between AI shots?", "acceptedAnswer": {"@type": "Answer", "text": "Because each generation is a fresh decision. If the prompt says \"a cosy kitchen\", the model picks a light source, a direction and a time of day that fit \"cosy\", and it may pick differently on the next shot. Small wording changes between prompts, such as adding \"close-up\" or a new action, can also shift the lighting the model reaches for."}}, {"@type": "Question", "name": "How do I check lighting before the batch?", "acceptedAnswer": {"@type": "Answer", "text": "Line up the approved stills for the scene in order and look only at the light. Ask four questions of each frame: which side is bright, where do the shadows fall, how hard are the shadow edges, and does the time of day match the shot before it. Anything that fails gets regenerated as a still before it becomes a video, which is cheaper than finding the problem in the edit. Note the lighting line and settings in your generation log so the shot can be repeated later."}}, {"@type": "Question", "name": "What about sound and lighting together?", "acceptedAnswer": {"@type": "Answer", "text": "They should agree. A night scene with daytime traffic ambience, or a quiet morning with a busy café bed, undercuts the lighting you planned. When you write the scratch voiceover, for example with a saved voice in ElevenLabs, read the lighting line next to each scene so the delivery and the ambience fit the time of day on screen."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>Light from the Same Side: Keeping Lighting and Time of Day Consistent Across AI Video Shots</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>Decide each scene's light direction, quality and time of day before prompting, repeat that lighting line in every shot of the scene, start from an approved lit still, and check shadows and highlights shot by shot before generating the batch.</p></aside>
+    <p class="meta"><time datetime="2026-12-10">December 10, 2026</time> · 6 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#why-does-lighting-change-between-ai-shots">Why does lighting change between AI shots?</a><a href="#lighting-is-not-the-same-as-colour">Lighting is not the same as colour</a><a href="#step-1-write-a-lighting-line-for-each-scene">Step 1: Write a lighting line for each scene</a><a href="#step-2-keep-the-key-light-on-one-side">Step 2: Keep the key light on one side</a><a href="#step-3-fix-the-time-of-day">Step 3: Fix the time of day</a><a href="#step-4-start-from-an-approved-lit-still">Step 4: Start from an approved lit still</a><a href="#step-5-watch-for-light-that-the-camera-move-changes">Step 5: Watch for light that the camera move changes</a><a href="#how-do-i-check-lighting-before-the-batch">How do I check lighting before the batch?</a><a href="#what-about-sound-and-lighting-together">What about sound and lighting together?</a><a href="#a-lighting-continuity-checklist">A lighting continuity checklist</a><a href="#where-kits-fit">Where kits fit</a><a href="#decide-the-light-once">Decide the light once</a></div></details>
+  <div class="prose">
+    <p class="lede">Shot three has warm sunlight coming from the left. Shot four, same character, same kitchen, has soft daylight from the right and a blue cast on the walls. Each shot looks fine on its own. Cut together, it feels as if the scene jumped to a different afternoon, and no amount of colour grading makes the shadows swap sides.</p>
+<p>Lighting is one of the things AI video models will happily choose for you if you do not choose first. This post covers a simple way to decide the lighting for a scene once, write it down, and carry it through every shot so the sequence holds together.</p>
+<h2 id="why-does-lighting-change-between-ai-shots">Why does lighting change between AI shots?</h2>
+<p>Because each generation is a fresh decision. If the prompt says "a cosy kitchen", the model picks a light source, a direction and a time of day that fit "cosy", and it may pick differently on the next shot. Small wording changes between prompts, such as adding "close-up" or a new action, can also shift the lighting the model reaches for.</p>
+<p>The fix is not a cleverer word. It is giving every shot in the scene the same lighting description, and giving the model a lit reference to start from.</p>
+<h2 id="lighting-is-not-the-same-as-colour">Lighting is not the same as colour</h2>
+<p>It helps to separate two jobs. Colour, meaning white balance, contrast and the overall look, can be adjusted after generation, as covered in <a href="/omong-studio-journal/posts/ai-shot-color-match-look/">the colour-matching post</a>. Lighting, meaning where the light comes from, how hard it is and where the shadows fall, is baked into the picture. A grade can warm up a cool shot, but it cannot move a window from the right side of the frame to the left.</p>
+<p>So plan lighting before you prompt, and leave colour for the grade.</p>
+<h2 id="step-1-write-a-lighting-line-for-each-scene">Step 1: Write a lighting line for each scene</h2>
+<p>On the shot list, add a lighting line at the top of each scene rather than inventing lighting per shot. Keep it to four parts:</p>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>What to decide</th><th>Example</th></tr></thead><tbody><tr><td>Source</td><td>What is lighting the scene</td><td>Large window, desk lamp, overcast sky</td></tr><tr><td>Direction</td><td>Which side of the frame it comes from</td><td>From frame left</td></tr><tr><td>Quality</td><td>Hard or soft light</td><td>Soft, diffused</td></tr><tr><td>Time of day</td><td>When the scene happens</td><td>Late afternoon</td></tr></tbody></table></div>
+<p>A full line might read: "Soft late-afternoon window light from frame left, gentle shadows falling to the right." That sentence then goes into every prompt in the scene, word for word. If you already keep a style sheet for a repeat client, as in <a href="/omong-studio-journal/posts/ai-video-repeat-client-style-sheet/">the style sheet post</a>, add the default lighting line there too.</p>
+<h2 id="step-2-keep-the-key-light-on-one-side">Step 2: Keep the key light on one side</h2>
+<p>The key light is the main light on the subject. The single most noticeable lighting jump between cuts is the key light switching sides, because the bright side of a face or product flips. Pick a side for the scene and keep it.</p>
+<p>This connects to screen direction. If you have planned where characters face and move, as in <a href="/omong-studio-journal/posts/ai-video-shot-continuity-cuts/">the shot continuity post</a>, describe the light relative to the frame ("from frame left") rather than relative to the character ("from her left"). When a character turns, light described relative to the frame stays where the room says it should be.</p>
+<h2 id="step-3-fix-the-time-of-day">Step 3: Fix the time of day</h2>
+<p>Time of day changes more than brightness. It changes the colour of the light, the length of shadows and what is visible through windows. Write the time of day into the lighting line and avoid words that imply a different one. A prompt that says "late afternoon" in one shot and "golden glow" in the next can drift from day into sunset.</p>
+<p>If the scene does need time to pass, make it a planned change on the shot list, with its own lighting line, rather than something that happens by accident between two generations.</p>
+<h2 id="step-4-start-from-an-approved-lit-still">Step 4: Start from an approved lit still</h2>
+<p>As with characters and products, lighting holds better when the first frame is already right. Generate a reference still for the scene, check the light direction and shadows, and approve it before animating. Use that still, or stills generated from it, as the starting frame for the shots in the scene.</p>
+<p>For product work, this matters even more. A product reference pack, as in <a href="/omong-studio-journal/posts/ai-product-video-reference-pack/">the reference pack post</a>, shows what the product looks like; the lit still shows how it should look in this scene. Reflections on glossy packaging are often the first thing to give away a lighting change.</p>
+<h2 id="step-5-watch-for-light-that-the-camera-move-changes">Step 5: Watch for light that the camera move changes</h2>
+<p>Camera movement can change lighting even when the prompt does not. An orbit around a subject naturally swings the light from one side of the face to the other. A push-in can change how much of the bright window is in frame. Plan moves with the light in mind, and if a move keeps breaking the lighting, try the shot locked off, as suggested in <a href="/omong-studio-journal/posts/ai-video-camera-movement-one-move/">the camera movement post</a>.</p>
+<h2 id="how-do-i-check-lighting-before-the-batch">How do I check lighting before the batch?</h2>
+<p>Line up the approved stills for the scene in order and look only at the light. Ask four questions of each frame: which side is bright, where do the shadows fall, how hard are the shadow edges, and does the time of day match the shot before it. Anything that fails gets regenerated as a still before it becomes a video, which is cheaper than finding the problem in the edit. Note the lighting line and settings in your generation log so the shot can be repeated later.</p>
+<p>If the lighting plan has to be approved by a client, <a href="https://gamma.app/" rel="nofollow sponsored noopener" class="inline-tool">Gamma</a> can turn the shot list and the reference stills into a short deck, which is easier to sign off than a spreadsheet of prompts.</p>
+<h2 id="what-about-sound-and-lighting-together">What about sound and lighting together?</h2>
+<p>They should agree. A night scene with daytime traffic ambience, or a quiet morning with a busy café bed, undercuts the lighting you planned. When you write the scratch voiceover, for example with a saved voice in <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener" class="inline-tool">ElevenLabs</a>, read the lighting line next to each scene so the delivery and the ambience fit the time of day on screen.</p>
+<h2 id="a-lighting-continuity-checklist">A lighting continuity checklist</h2>
+<ul class="checklist"><li class="todo">Every scene has one lighting line: source, direction, quality, time of day</li><li class="todo">The lighting line is repeated word for word in each prompt</li><li class="todo">Light direction is described relative to the frame</li><li class="todo">The key light stays on one side within the scene</li><li class="todo">Time-of-day changes are planned, not accidental</li><li class="todo">An approved lit still exists for each scene</li><li class="todo">Camera moves have been checked against the light</li><li class="todo">Lighting lines are recorded in the generation log</li></ul>
+<h2 id="where-kits-fit">Where kits fit</h2>
+<p>The <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> includes lighting prompts for product commercials, which can serve as starting points for a scene's lighting line. For character series, the <a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">AI Short-Form Character &amp; Motion Transfer Kit</a> has three-view character prompts that pair well with a fixed lighting line, so the character and the light stay the same from episode to episode.</p>
+<h2 id="decide-the-light-once">Decide the light once</h2>
+<p>Lighting continuity is mostly a planning habit. Write one lighting line per scene, keep the bright side on the same side, approve a lit still, and check the shadows before you spend credits on video. The grade can then do what it is good at, matching colour, instead of trying to fix light that was never consistent to begin with.</p>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-camera-movement-one-move/">One Move per Shot: Planning and Prompting Camera Movement in AI Video</a><span>Short-Form Production · 6 min</span></li><li><a href="/omong-studio-journal/posts/ai-video-cutaways-insert-shots/">Cutaways That Save the Edit: Planning Insert Shots and B-Roll for AI Video</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#why-does-lighting-change-between-ai-shots">Why does lighting change between AI shots?</a></li><li class="lvl2"><a href="#lighting-is-not-the-same-as-colour">Lighting is not the same as colour</a></li><li class="lvl2"><a href="#step-1-write-a-lighting-line-for-each-scene">Step 1: Write a lighting line for each scene</a></li><li class="lvl2"><a href="#step-2-keep-the-key-light-on-one-side">Step 2: Keep the key light on one side</a></li><li class="lvl2"><a href="#step-3-fix-the-time-of-day">Step 3: Fix the time of day</a></li><li class="lvl2"><a href="#step-4-start-from-an-approved-lit-still">Step 4: Start from an approved lit still</a></li><li class="lvl2"><a href="#step-5-watch-for-light-that-the-camera-move-changes">Step 5: Watch for light that the camera move changes</a></li><li class="lvl2"><a href="#how-do-i-check-lighting-before-the-batch">How do I check lighting before the batch?</a></li><li class="lvl2"><a href="#what-about-sound-and-lighting-together">What about sound and lighting together?</a></li><li class="lvl2"><a href="#a-lighting-continuity-checklist">A lighting continuity checklist</a></li><li class="lvl2"><a href="#where-kits-fit">Where kits fit</a></li><li class="lvl2"><a href="#decide-the-light-once">Decide the light once</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>

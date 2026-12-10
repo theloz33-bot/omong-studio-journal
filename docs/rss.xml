@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Light from the Same Side: Keeping Lighting and Time of Day Consistent Across AI Video Shots</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-lighting-continuity/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-lighting-continuity/</guid>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Lighting continuity in AI video is easier to plan than to fix: decide the light direction, quality and time of day for each scene before prompting, write it into every shot, and approve a lit reference still first. Grading can match colour later, but it cannot move a shadow.</description>
+  </item>
   <item>
     <title>One Move per Shot: Planning and Prompting Camera Movement in AI Video</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-camera-movement-one-move/</link>
