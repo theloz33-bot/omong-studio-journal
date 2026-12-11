@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Room to Cut: Planning Head and Tail Handles When Generating AI Video Shots</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-handles-trim-room/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-handles-trim-room/</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>An AI clip that is exactly as long as the moment you need leaves the editor nothing to trim. Plan a little extra before and after the action in every shot, write it into the prompt and the shot list, and pick the cut points in the edit rather than in the generator.</description>
+  </item>
   <item>
     <title>Light from the Same Side: Keeping Lighting and Time of Day Consistent Across AI Video Shots</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-lighting-continuity/</link>
