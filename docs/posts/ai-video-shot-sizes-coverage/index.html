@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wide, Medium, Close: Planning Shot Sizes So an AI Video Sequence Reads · Omong Studio</title>
+<meta name="description" content="How to plan shot sizes for AI video: wide, medium and close-up shots, when to use each, how to vary framing between cuts, and how to write shot size into prompts and the shot list.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-sizes-coverage/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Wide, Medium, Close: Planning Shot Sizes So an AI Video Sequence Reads · Omong Studio">
+<meta property="og:description" content="How to plan shot sizes for AI video: wide, medium and close-up shots, when to use each, how to vary framing between cuts, and how to write shot size into prompts and the shot list.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-sizes-coverage/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wide, Medium, Close: Planning Shot Sizes So an AI Video Sequence Reads · Omong Studio">
+<meta name="twitter:description" content="How to plan shot sizes for AI video: wide, medium and close-up shots, when to use each, how to vary framing between cuts, and how to write shot size into prompts and the shot list.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-12">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Wide, Medium, Close: Planning Shot Sizes So an AI Video Sequence Reads", "description": "How to plan shot sizes for AI video: wide, medium and close-up shots, when to use each, how to vary framing between cuts, and how to write shot size into prompts and the shot list.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-sizes-coverage/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "shot size, AI video, framing, shot list, editing", "wordCount": 1282}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is shot size?", "acceptedAnswer": {"@type": "Answer", "text": "Shot size describes how much of the subject and the surroundings fill the frame. The names vary between crews, but most edits are built from three families:"}}, {"@type": "Question", "name": "Why does every AI shot come out the same size?", "acceptedAnswer": {"@type": "Answer", "text": "Because most prompts describe the subject and the action and say nothing about distance. \"A woman pours coffee in a bright kitchen\" leaves the framing open, and the model fills that gap with its own default. Reference images push in the same direction: if the starting image is a medium shot, the generated clip usually stays one."}}, {"@type": "Question", "name": "How do you keep a character consistent across different shot sizes?", "acceptedAnswer": {"@type": "Answer", "text": "Treat each size as its own case. A face that holds up in a close-up may lose detail in a wide, and an outfit that is clear in a wide may be cropped out of a close-up. Check the character sheet against the size: the face matters most in close-ups, the silhouette and costume in wides. The consistent characters post covers three-view sheets that make this easier."}}, {"@type": "Question", "name": "Does shot size change for vertical video?", "acceptedAnswer": {"@type": "Answer", "text": "The families stay the same, but the frame is narrow, so a wide in 9:16 holds less of the location side to side. Many short-form edits lean towards mediums and close-ups for that reason, and use height rather than width to show the place. If the same job is delivered in several shapes, plan sizes with that in mind, as in the multi-aspect-ratio post."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>Wide, Medium, Close: Planning Shot Sizes So an AI Video Sequence Reads</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>Give every shot on the list a deliberate size, change framing by a clear step from one cut to the next, use wides to set the place, mediums to carry action and close-ups for the moments that matter, and write the size at the start of each prompt so the generator does not choose it for you.</p></aside>
+    <p class="meta"><time datetime="2026-12-12">December 12, 2026</time> · 6 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#what-is-shot-size">What is shot size?</a><a href="#why-does-every-ai-shot-come-out-the-same-size">Why does every AI shot come out the same size?</a><a href="#step-1-assign-a-size-to-every-line-of-the-shot-list">Step 1: Assign a size to every line of the shot list</a><a href="#step-2-change-size-by-a-clear-step-between-cuts">Step 2: Change size by a clear step between cuts</a><a href="#step-3-write-the-size-at-the-start-of-the-prompt">Step 3: Write the size at the start of the prompt</a><a href="#how-do-you-keep-a-character-consistent-across-different-shot-sizes">How do you keep a character consistent across different shot sizes?</a><a href="#step-4-save-close-ups-for-what-matters">Step 4: Save close-ups for what matters</a><a href="#does-shot-size-change-for-vertical-video">Does shot size change for vertical video?</a><a href="#step-5-let-sound-bridge-the-size-changes">Step 5: Let sound bridge the size changes</a><a href="#a-shot-size-checklist">A shot size checklist</a><a href="#where-kits-fit">Where kits fit</a><a href="#decide-the-frame-before-the-generator-does">Decide the frame before the generator does</a></div></details>
+  <div class="prose">
+    <p class="lede">Ten shots come back from the generator and each one looks fine. Put them in a row and the sequence feels oddly flat. Look again and the reason is obvious: almost every shot is a medium shot, framed from the waist up, at roughly the same distance. Nothing establishes the place, nothing pulls the viewer in, and the cuts between two nearly identical framings look like glitches rather than edits.</p>
+<p>Left alone, generators tend to settle on a comfortable middle distance. If you want a sequence that reads, the size of each shot has to be a decision you make on the shot list, not something the model picks.</p>
+<h2 id="what-is-shot-size">What is shot size?</h2>
+<p>Shot size describes how much of the subject and the surroundings fill the frame. The names vary between crews, but most edits are built from three families:</p>
+<div class="table-wrap"><table><thead><tr><th>Size</th><th>What it shows</th><th>Main job in the edit</th></tr></thead><tbody><tr><td>Wide</td><td>The whole subject and plenty of the location</td><td>Sets the place and who is where</td></tr><tr><td>Medium</td><td>The subject from roughly the waist up</td><td>Carries action, gesture and dialogue</td></tr><tr><td>Close-up</td><td>A face, a hand or a product filling the frame</td><td>Puts weight on a detail or a reaction</td></tr></tbody></table></div>
+<p>There are finer steps in between, such as a medium close-up or an extreme close-up, but planning with three sizes is enough for most short-form work.</p>
+<h2 id="why-does-every-ai-shot-come-out-the-same-size">Why does every AI shot come out the same size?</h2>
+<p>Because most prompts describe the subject and the action and say nothing about distance. "A woman pours coffee in a bright kitchen" leaves the framing open, and the model fills that gap with its own default. Reference images push in the same direction: if the starting image is a medium shot, the generated clip usually stays one.</p>
+<p>That is why shot size has to be stated, not hoped for.</p>
+<h2 id="step-1-assign-a-size-to-every-line-of-the-shot-list">Step 1: Assign a size to every line of the shot list</h2>
+<p>When you break a script into shots, as in <a href="/omong-studio-journal/posts/ai-video-script-to-shot-list/">the script-to-shot-list post</a>, add a column for size and fill it in before anything is generated. Ask what each shot is for:</p>
+<ul><li>Does the viewer need to know where we are? That is a wide.</li><li>Is something happening that needs the body and hands? That is a medium.</li><li>Is this the line, reaction or product detail the piece is about? That is a close-up.</li></ul>
+<p>Reading down the size column alone is a quick test. If it says "medium, medium, medium, medium", the sequence will feel flat before you have spent a single credit.</p>
+<h2 id="step-2-change-size-by-a-clear-step-between-cuts">Step 2: Change size by a clear step between cuts</h2>
+<p>Cutting from one framing to a very similar one, the same subject from almost the same distance and angle, tends to look like a jump in the footage rather than a deliberate edit. The usual fix is to make the change obvious: wide to medium, medium to close-up, close-up back to wide.</p>
+<p>This also helps with the continuity problems covered in <a href="/omong-studio-journal/posts/ai-video-shot-continuity-cuts/">the shot continuity post</a>. When the framing changes clearly, small differences between generations, such as a slightly different hand position, are much less noticeable than they are across two near-identical mediums.</p>
+<h2 id="step-3-write-the-size-at-the-start-of-the-prompt">Step 3: Write the size at the start of the prompt</h2>
+<p>Put the framing first, in plain words, before the subject and action: "Wide shot of a bright kitchen, a woman at the counter pours coffee." "Close-up of hands pouring coffee into a white mug." Starting with the size gives it priority, and using the same wording every time makes the shot list and the prompts easy to match.</p>
+<p>If you are generating from a reference image, the image matters as much as the words. A close-up reference will fight a prompt asking for a wide. Prepare references at the size you want, or generate a new starting image for the wide and close-up shots. <a href="/omong-studio-journal/posts/ai-product-video-reference-pack/">The product reference pack post</a> covers keeping the product identical across those different framings.</p>
+<h2 id="how-do-you-keep-a-character-consistent-across-different-shot-sizes">How do you keep a character consistent across different shot sizes?</h2>
+<p>Treat each size as its own case. A face that holds up in a close-up may lose detail in a wide, and an outfit that is clear in a wide may be cropped out of a close-up. Check the character sheet against the size: the face matters most in close-ups, the silhouette and costume in wides. <a href="/omong-studio-journal/posts/consistent-ai-characters-9-16-short-form/">The consistent characters post</a> covers three-view sheets that make this easier.</p>
+<h2 id="step-4-save-close-ups-for-what-matters">Step 4: Save close-ups for what matters</h2>
+<p>Close-ups are strong because they are rarer. If every other shot is a close-up, none of them stands out. Use them for the reaction that sells the moment, the product detail the client cares about, or the line the whole piece builds to. Inserts and detail shots from <a href="/omong-studio-journal/posts/ai-video-cutaways-insert-shots/">the cutaways post</a> usually belong in this family too.</p>
+<p>Wides need the opposite discipline. They take longer to read, so they work best near the start of a scene or when the location changes, not in the middle of a fast exchange.</p>
+<h2 id="does-shot-size-change-for-vertical-video">Does shot size change for vertical video?</h2>
+<p>The families stay the same, but the frame is narrow, so a wide in 9:16 holds less of the location side to side. Many short-form edits lean towards mediums and close-ups for that reason, and use height rather than width to show the place. If the same job is delivered in several shapes, plan sizes with that in mind, as in <a href="/omong-studio-journal/posts/ai-video-multi-aspect-ratio-deliverables/">the multi-aspect-ratio post</a>.</p>
+<h2 id="step-5-let-sound-bridge-the-size-changes">Step 5: Let sound bridge the size changes</h2>
+<p>A cut from wide to close-up is a big jump for the eye. Narration and sound smooth it. If a narration line, generated per line with a saved voice in <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener" class="inline-tool">ElevenLabs</a>, runs across the cut, the viewer follows the voice and the change of size feels intentional. For a client review, <a href="https://gamma.app/" rel="nofollow sponsored noopener" class="inline-tool">Gamma</a> can turn the shot list, size column included, into a deck that shows how the sequence is meant to flow before anything is generated.</p>
+<h2 id="a-shot-size-checklist">A shot size checklist</h2>
+<ul class="checklist"><li class="todo">Every line on the shot list has a size: wide, medium or close-up</li><li class="todo">The size column alone does not repeat the same size many times in a row</li><li class="todo">Each cut changes size by a clear step</li><li class="todo">Prompts start with the shot size in consistent wording</li><li class="todo">Reference images match the size of the shot they are used for</li><li class="todo">Close-ups are kept for the key reaction, line or product detail</li><li class="todo">Wides sit where the scene starts or the location changes</li><li class="todo">Character details are checked at each size</li></ul>
+<h2 id="where-kits-fit">Where kits fit</h2>
+<p>The <a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">AI Short-Form Character &amp; Motion Transfer Kit</a> includes three-view character prompts and an episode storyboard sheet, a natural place to add a size column for each shot in a series. For product spots, the <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> has a shot-list builder for 15, 30 and 45 second commercials, where deciding which beats get the close-up of the product is most of the planning.</p>
+<h2 id="decide-the-frame-before-the-generator-does">Decide the frame before the generator does</h2>
+<p>Give every shot a size, change it clearly between cuts, put the size first in the prompt and keep close-ups for the moments that carry the piece. The generator will produce good images either way. Whether the sequence reads as a story depends on the framing you chose on paper.</p>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-shot-handles-trim-room/">Room to Cut: Planning Head and Tail Handles When Generating AI Video Shots</a><span>Short-Form Production · 6 min</span></li><li><a href="/omong-studio-journal/posts/ai-video-lighting-continuity/">Light from the Same Side: Keeping Lighting and Time of Day Consistent Across AI Video Shots</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#what-is-shot-size">What is shot size?</a></li><li class="lvl2"><a href="#why-does-every-ai-shot-come-out-the-same-size">Why does every AI shot come out the same size?</a></li><li class="lvl2"><a href="#step-1-assign-a-size-to-every-line-of-the-shot-list">Step 1: Assign a size to every line of the shot list</a></li><li class="lvl2"><a href="#step-2-change-size-by-a-clear-step-between-cuts">Step 2: Change size by a clear step between cuts</a></li><li class="lvl2"><a href="#step-3-write-the-size-at-the-start-of-the-prompt">Step 3: Write the size at the start of the prompt</a></li><li class="lvl2"><a href="#how-do-you-keep-a-character-consistent-across-different-shot-sizes">How do you keep a character consistent across different shot sizes?</a></li><li class="lvl2"><a href="#step-4-save-close-ups-for-what-matters">Step 4: Save close-ups for what matters</a></li><li class="lvl2"><a href="#does-shot-size-change-for-vertical-video">Does shot size change for vertical video?</a></li><li class="lvl2"><a href="#step-5-let-sound-bridge-the-size-changes">Step 5: Let sound bridge the size changes</a></li><li class="lvl2"><a href="#a-shot-size-checklist">A shot size checklist</a></li><li class="lvl2"><a href="#where-kits-fit">Where kits fit</a></li><li class="lvl2"><a href="#decide-the-frame-before-the-generator-does">Decide the frame before the generator does</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>
