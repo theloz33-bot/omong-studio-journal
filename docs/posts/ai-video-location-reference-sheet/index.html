@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Same Room in Every Shot: Building a Location Reference Sheet for AI Video · Omong Studio</title>
+<meta name="description" content="How to keep locations consistent in AI video: build a location reference sheet with anchor objects, a frozen description block and angle references, then check each shot against it.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-location-reference-sheet/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Same Room in Every Shot: Building a Location Reference Sheet for AI Video · Omong Studio">
+<meta property="og:description" content="How to keep locations consistent in AI video: build a location reference sheet with anchor objects, a frozen description block and angle references, then check each shot against it.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-location-reference-sheet/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Same Room in Every Shot: Building a Location Reference Sheet for AI Video · Omong Studio">
+<meta name="twitter:description" content="How to keep locations consistent in AI video: build a location reference sheet with anchor objects, a frozen description block and angle references, then check each shot against it.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Same Room in Every Shot: Building a Location Reference Sheet for AI Video", "description": "How to keep locations consistent in AI video: build a location reference sheet with anchor objects, a frozen description block and angle references, then check each shot against it.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-location-reference-sheet/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "AI video, location consistency, reference images, prompting, pre-production", "wordCount": 1290}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a location reference sheet?", "acceptedAnswer": {"@type": "Answer", "text": "It is a single page, or a single folder, that defines one place in the story: what it contains, where things sit, what the light is like, and what it looks like from the angles you plan to use. It does for a room what a three-view sheet does for a character. Every prompt and every reference image for that location comes from the sheet, so the place stops being reinvented shot by shot."}}, {"@type": "Question", "name": "Why does the background keep changing between AI shots?", "acceptedAnswer": {"@type": "Answer", "text": "Because the prompt describes the subject and the action in detail and the place in a few loose words. \"In a cosy living room\" can be rendered a thousand ways, and the model picks a new one each time. Reference images help, but only if the same images are reused. A new starting frame for every shot is, in effect, a new location for every shot."}}, {"@type": "Question", "name": "How is this different from a character or product reference?", "acceptedAnswer": {"@type": "Answer", "text": "The method is the same, but the priority is different. With a character, the face matters most. With a product, the label and shape matter most. With a location, it is layout: which object is on which side, and where the light comes from. That is why the sheet stores positions and directions, not just appearance. The product reference pack post and the consistent characters post cover the other two kinds of sheet."}}, {"@type": "Question", "name": "What if the story moves between several locations?", "acceptedAnswer": {"@type": "Answer", "text": "Make one sheet per location, and keep them in the project folder next to the character sheets. Name them plainly, such as \"LOC-kitchen\" or \"LOC-street-night\", and use the same names on the shot list so every line points to the sheet it depends on. The project folder post covers a folder layout that makes this easy to find months later."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>The Same Room in Every Shot: Building a Location Reference Sheet for AI Video</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>Treat each location like a character: pick a few anchor objects, write one frozen description block that goes into every prompt for that place, prepare a reference image for each main angle, and check every generated shot against the sheet before it goes into the edit.</p></aside>
+    <p class="meta"><time datetime="2026-12-13">December 13, 2026</time> · 6 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#what-is-a-location-reference-sheet">What is a location reference sheet?</a><a href="#why-does-the-background-keep-changing-between-ai-shots">Why does the background keep changing between AI shots?</a><a href="#step-1-choose-three-to-five-anchor-objects">Step 1: Choose three to five anchor objects</a><a href="#step-2-write-one-frozen-description-block">Step 2: Write one frozen description block</a><a href="#step-3-make-one-reference-image-per-main-angle">Step 3: Make one reference image per main angle</a><a href="#how-is-this-different-from-a-character-or-product-reference">How is this different from a character or product reference?</a><a href="#step-4-write-the-light-into-the-sheet">Step 4: Write the light into the sheet</a><a href="#step-5-check-every-shot-against-the-sheet">Step 5: Check every shot against the sheet</a><a href="#what-if-the-story-moves-between-several-locations">What if the story moves between several locations?</a><a href="#sound-and-client-review">Sound and client review</a><a href="#where-kits-fit">Where kits fit</a><a href="#build-the-room-once">Build the room once</a></div></details>
+  <div class="prose">
+    <p class="lede">The character holds up. The product is the same bottle in every frame. And yet the sequence still feels like it was shot in four different flats. In the wide, the window is behind the sofa. In the medium, it has moved to the left. The bookshelf is there in one shot and gone in the next, and the sofa has quietly changed from grey to green.</p>
+<p>A generator has no memory of the room it drew a minute ago, so anything the prompt does not pin down is free to change. Characters and products usually get a reference sheet. Locations need one just as much.</p>
+<h2 id="what-is-a-location-reference-sheet">What is a location reference sheet?</h2>
+<p>It is a single page, or a single folder, that defines one place in the story: what it contains, where things sit, what the light is like, and what it looks like from the angles you plan to use. It does for a room what a three-view sheet does for a character. Every prompt and every reference image for that location comes from the sheet, so the place stops being reinvented shot by shot.</p>
+<p>A useful sheet has four parts:</p>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>What goes in it</th><th>Why it helps</th></tr></thead><tbody><tr><td>Anchor objects</td><td>The few items that make the place recognisable</td><td>Viewers track these, not the whole room</td></tr><tr><td>Frozen description</td><td>One fixed paragraph used in every prompt for this place</td><td>Same words, fewer surprises</td></tr><tr><td>Angle references</td><td>One image per main camera direction</td><td>The generator starts from the same room</td></tr><tr><td>Light and time notes</td><td>Where the light comes from and what time it is</td><td>Keeps the mood matching across cuts</td></tr></tbody></table></div>
+<h2 id="why-does-the-background-keep-changing-between-ai-shots">Why does the background keep changing between AI shots?</h2>
+<p>Because the prompt describes the subject and the action in detail and the place in a few loose words. "In a cosy living room" can be rendered a thousand ways, and the model picks a new one each time. Reference images help, but only if the same images are reused. A new starting frame for every shot is, in effect, a new location for every shot.</p>
+<h2 id="step-1-choose-three-to-five-anchor-objects">Step 1: Choose three to five anchor objects</h2>
+<p>You do not need every cushion to match. Pick a small number of objects that define the place and that will appear in most framings: a large window, a distinctive lamp, a coloured sofa, a shelf with plants, a poster on the wall. Give each one a fixed colour and a fixed position relative to the others.</p>
+<p>Write these down as a short list on the sheet. When you review shots later, this list is what you check. If the anchors are right, small differences in the background clutter tend to go unnoticed.</p>
+<h2 id="step-2-write-one-frozen-description-block">Step 2: Write one frozen description block</h2>
+<p>Turn the anchors and the general look into a single paragraph, and then stop editing it. For example: "A small living room with white walls, a large window on the left wall, a grey fabric sofa against the back wall, a tall brass floor lamp to the right of the sofa, a wooden shelf with green plants above it, soft late-afternoon light from the window."</p>
+<p>Paste the same block into every prompt for that location, word for word. Describe the subject and action separately, before or after it, so you can change what happens in the room without touching how the room is described. If the block needs to change, change it on the sheet first and note the date, the way <a href="/omong-studio-journal/posts/ai-generation-log-regenerate-shots/">the generation log post</a> suggests for prompts in general.</p>
+<h2 id="step-3-make-one-reference-image-per-main-angle">Step 3: Make one reference image per main angle</h2>
+<p>Most scenes are covered from only a few directions: towards the window, towards the sofa, maybe a reverse angle towards the door. Generate or prepare one clean reference image for each, empty of characters if possible, using the frozen block. Choose the ones where the anchors are clearest and put them on the sheet with a label such as "Angle A: facing sofa".</p>
+<p>When you generate a shot, start from the reference that matches the camera direction on the shot list. A close-up can be cropped or regenerated from the same reference so the background detail still matches. Shot sizes need planning on their own, as covered in <a href="/omong-studio-journal/posts/ai-video-shot-sizes-coverage/">the shot sizes post</a>, but the location should not change just because the framing does.</p>
+<h2 id="how-is-this-different-from-a-character-or-product-reference">How is this different from a character or product reference?</h2>
+<p>The method is the same, but the priority is different. With a character, the face matters most. With a product, the label and shape matter most. With a location, it is layout: which object is on which side, and where the light comes from. That is why the sheet stores positions and directions, not just appearance. <a href="/omong-studio-journal/posts/ai-product-video-reference-pack/">The product reference pack post</a> and <a href="/omong-studio-journal/posts/consistent-ai-characters-9-16-short-form/">the consistent characters post</a> cover the other two kinds of sheet.</p>
+<h2 id="step-4-write-the-light-into-the-sheet">Step 4: Write the light into the sheet</h2>
+<p>A room lit from the left in one shot and from the right in the next feels like a different room even if every object is in place. Record which side the main light comes from, whether it is day, dusk or night, and the general colour of the light. Put that into the frozen block as well. <a href="/omong-studio-journal/posts/ai-video-lighting-continuity/">The lighting continuity post</a> goes further into keeping light direction steady across cuts.</p>
+<h2 id="step-5-check-every-shot-against-the-sheet">Step 5: Check every shot against the sheet</h2>
+<p>Before a shot goes into the edit, compare it with the sheet:</p>
+<ul class="checklist"><li class="todo">All anchor objects that should be visible are visible</li><li class="todo">Anchor colours match the sheet</li><li class="todo">Anchors sit on the correct side for this camera direction</li><li class="todo">Light comes from the side noted on the sheet</li><li class="todo">Time of day matches the scene</li><li class="todo">Nothing large has appeared that is not on the sheet</li></ul>
+<p>A shot that fails on an anchor is usually worth regenerating; small background differences can often stay. If the issue only shows briefly, a cutaway can cover it, as in <a href="/omong-studio-journal/posts/ai-video-cutaways-insert-shots/">the cutaways post</a>.</p>
+<h2 id="what-if-the-story-moves-between-several-locations">What if the story moves between several locations?</h2>
+<p>Make one sheet per location, and keep them in the project folder next to the character sheets. Name them plainly, such as "LOC-kitchen" or "LOC-street-night", and use the same names on the shot list so every line points to the sheet it depends on. <a href="/omong-studio-journal/posts/ai-video-project-folder-backup-archive/">The project folder post</a> covers a folder layout that makes this easy to find months later.</p>
+<h2 id="sound-and-client-review">Sound and client review</h2>
+<p>The same room tone under every shot of a scene glues the place together across small visual differences, and one saved narrator voice in <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener" class="inline-tool">ElevenLabs</a> stays as steady as the room. For client approval before generation, <a href="https://gamma.app/" rel="nofollow sponsored noopener" class="inline-tool">Gamma</a> can turn the sheet into a short deck that is easier to sign off than a folder of images.</p>
+<h2 id="where-kits-fit">Where kits fit</h2>
+<p>The <a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">Cinematic AI MV &amp; Suno v6 Prompt Vault</a> organises music-video prompts by shot type and song section, a useful base for writing the subject and action part that sits alongside a frozen location block. For product spots, the <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> includes lighting prompts and a shot-list builder, where adding a location column for each beat keeps the set as consistent as the product.</p>
+<h2 id="build-the-room-once">Build the room once</h2>
+<p>Pick the anchors, freeze the description, prepare a reference for each angle and check every shot against the sheet. It is a small amount of work, and it stops a well-cast, well-lit sequence from feeling stitched together.</p>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-shot-sizes-coverage/">Wide, Medium, Close: Planning Shot Sizes So an AI Video Sequence Reads</a><span>Short-Form Production · 6 min</span></li><li><a href="/omong-studio-journal/posts/ai-video-shot-handles-trim-room/">Room to Cut: Planning Head and Tail Handles When Generating AI Video Shots</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#what-is-a-location-reference-sheet">What is a location reference sheet?</a></li><li class="lvl2"><a href="#why-does-the-background-keep-changing-between-ai-shots">Why does the background keep changing between AI shots?</a></li><li class="lvl2"><a href="#step-1-choose-three-to-five-anchor-objects">Step 1: Choose three to five anchor objects</a></li><li class="lvl2"><a href="#step-2-write-one-frozen-description-block">Step 2: Write one frozen description block</a></li><li class="lvl2"><a href="#step-3-make-one-reference-image-per-main-angle">Step 3: Make one reference image per main angle</a></li><li class="lvl2"><a href="#how-is-this-different-from-a-character-or-product-reference">How is this different from a character or product reference?</a></li><li class="lvl2"><a href="#step-4-write-the-light-into-the-sheet">Step 4: Write the light into the sheet</a></li><li class="lvl2"><a href="#step-5-check-every-shot-against-the-sheet">Step 5: Check every shot against the sheet</a></li><li class="lvl2"><a href="#what-if-the-story-moves-between-several-locations">What if the story moves between several locations?</a></li><li class="lvl2"><a href="#sound-and-client-review">Sound and client review</a></li><li class="lvl2"><a href="#where-kits-fit">Where kits fit</a></li><li class="lvl2"><a href="#build-the-room-once">Build the room once</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>
