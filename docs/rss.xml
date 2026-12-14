@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Keep Text Out of the Generated Frame: Adding Titles, Labels and Logos in the Edit</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-on-screen-text-in-edit/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-on-screen-text-in-edit/</guid>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>AI video generators are unreliable at drawing words: letters warp, logos drift and signs change between shots. The safer workflow is to ask for clean frames with space reserved for text, then add every title, label, price and logo in the edit where it stays sharp and editable.</description>
+  </item>
   <item>
     <title>The Same Room in Every Shot: Building a Location Reference Sheet for AI Video</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-location-reference-sheet/</link>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep Text Out of the Generated Frame: Adding Titles, Labels and Logos in the Edit · Omong Studio</title>
+<meta name="description" content="Why AI-generated on-screen text breaks, and a practical workflow for keeping words out of the generated frame, reserving space for them, and adding titles, labels and logos in the edit instead.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-on-screen-text-in-edit/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keep Text Out of the Generated Frame: Adding Titles, Labels and Logos in the Edit · Omong Studio">
+<meta property="og:description" content="Why AI-generated on-screen text breaks, and a practical workflow for keeping words out of the generated frame, reserving space for them, and adding titles, labels and logos in the edit instead.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-on-screen-text-in-edit/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keep Text Out of the Generated Frame: Adding Titles, Labels and Logos in the Edit · Omong Studio">
+<meta name="twitter:description" content="Why AI-generated on-screen text breaks, and a practical workflow for keeping words out of the generated frame, reserving space for them, and adding titles, labels and logos in the edit instead.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Keep Text Out of the Generated Frame: Adding Titles, Labels and Logos in the Edit", "description": "Why AI-generated on-screen text breaks, and a practical workflow for keeping words out of the generated frame, reserving space for them, and adding titles, labels and logos in the edit instead.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-on-screen-text-in-edit/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "AI video, on-screen text, titles, logos, editing, short-form", "wordCount": 1133}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does text in AI-generated video come out wrong?", "acceptedAnswer": {"@type": "Answer", "text": "A video model draws shapes that look like the training images, frame by frame. Letters are shapes with very strict rules, and a small drift that would be invisible on a face turns \"SALE\" into something unreadable. Because each shot is generated separately, any text that does come out right is unlikely to match the same text in the next shot. Motion makes it worse: as the camera moves, the model has to redraw the letters at a new angle every frame."}}, {"@type": "Question", "name": "What about text the scene genuinely needs, like a street sign?", "acceptedAnswer": {"@type": "Answer", "text": "If the words matter to the story, generate the sign blank and add the text in the edit, tracked to the surface. If they do not matter, keep them blurred, out of focus or out of frame. Background gibberish is one of the quickest giveaways that a shot was generated, and shallow focus hides it cheaply."}}, {"@type": "Question", "name": "Does this also apply to translated versions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it is where the workflow pays off most. When every word is an edit layer, a new language means swapping text and voiceover rather than regenerating footage. The localisation post walks through that process, and a saved voice in ElevenLabs keeps the narration consistent across versions. For client sign-off on titles and offers before the edit, Gamma can turn the planned text into a short review deck."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>Keep Text Out of the Generated Frame: Adding Titles, Labels and Logos in the Edit</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>Ask the generator for clean frames with empty space where text will go, then add titles, captions, prices and logos as editable layers in the edit, so the words stay sharp, correct and easy to change for every version.</p></aside>
+    <p class="meta"><time datetime="2026-12-14">December 14, 2026</time> · 5 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#why-does-text-in-ai-generated-video-come-out-wrong">Why does text in AI-generated video come out wrong?</a><a href="#the-rule-generate-clean-add-text-later">The rule: generate clean, add text later</a><a href="#step-1-ask-for-blank-surfaces">Step 1: Ask for blank surfaces</a><a href="#step-2-reserve-space-for-the-words">Step 2: Reserve space for the words</a><a href="#step-3-add-logos-from-the-real-file">Step 3: Add logos from the real file</a><a href="#step-4-build-a-text-style-once">Step 4: Build a text style once</a><a href="#step-5-check-the-words-before-delivery">Step 5: Check the words before delivery</a><a href="#what-about-text-the-scene-genuinely-needs-like-a-street-sign">What about text the scene genuinely needs, like a street sign?</a><a href="#does-this-also-apply-to-translated-versions">Does this also apply to translated versions?</a><a href="#where-kits-fit">Where kits fit</a><a href="#let-the-edit-own-the-words">Let the edit own the words</a></div></details>
+  <div class="prose">
+    <p class="lede">The shot looks right until you read it. The shop sign says something close to the brand name but not quite. The price on the box has an extra letter. The logo on the mug is sharp in the first second and melts into a smudge by the third. In the next shot, the sign says something else again.</p>
+<p>Generators have improved, but words are still one of the weakest parts of a generated frame. A viewer forgives a slightly different cushion; they do not forgive a misspelt product name. The fix is not a better prompt for text. It is a workflow where the generator never has to draw the words at all.</p>
+<h2 id="why-does-text-in-ai-generated-video-come-out-wrong">Why does text in AI-generated video come out wrong?</h2>
+<p>A video model draws shapes that look like the training images, frame by frame. Letters are shapes with very strict rules, and a small drift that would be invisible on a face turns "SALE" into something unreadable. Because each shot is generated separately, any text that does come out right is unlikely to match the same text in the next shot. Motion makes it worse: as the camera moves, the model has to redraw the letters at a new angle every frame.</p>
+<p>So even when one take gets the words right, you have no guarantee the next take, the next shot or the next aspect ratio will.</p>
+<h2 id="the-rule-generate-clean-add-text-later">The rule: generate clean, add text later</h2>
+<p>Treat every word on screen as a layer that belongs to the edit, not to the generation. That covers:</p>
+<div class="table-wrap"><table><thead><tr><th>Text type</th><th>Where it goes</th><th>Why</th></tr></thead><tbody><tr><td>Titles and hooks</td><td>Edit layer</td><td>Needs to be exact and easy to rewrite</td></tr><tr><td>Captions and subtitles</td><td>Edit layer</td><td>Changes per language and per version</td></tr><tr><td>Prices, dates, offers</td><td>Edit layer</td><td>Must be correct and may change before launch</td></tr><tr><td>Logos and brand marks</td><td>Edit layer from the real file</td><td>Brand files must not be redrawn</td></tr><tr><td>Signs and screens in the scene</td><td>Blank in generation, replaced or covered</td><td>Keeps the scene readable and consistent</td></tr></tbody></table></div>
+<p>The generator's job is to deliver a good picture with room for the words. The edit's job is to put the right words in that room.</p>
+<h2 id="step-1-ask-for-blank-surfaces">Step 1: Ask for blank surfaces</h2>
+<p>Write prompts that describe the surface without the text: "a plain white product box with no printing", "a shop front with a blank sign board", "a phone screen showing a plain bright interface with no readable text". Many tools also accept a negative instruction such as "no text, no letters, no logos", and it is worth adding.</p>
+<p>Blank surfaces are easier to fix than wrong ones. A clean box can take the real label in the edit. A box covered in invented letters has to be masked, patched or regenerated.</p>
+<h2 id="step-2-reserve-space-for-the-words">Step 2: Reserve space for the words</h2>
+<p>Decide where the text will sit before you generate. For a 9:16 short, that usually means keeping the upper area and the lower-middle area calm, because platform interface elements and captions crowd the very bottom and the edges. Add framing language such as "subject in the lower half, plain sky above" or "product on the right, empty wall on the left".</p>
+<p>If you deliver several aspect ratios, check the space works in each one. <a href="/omong-studio-journal/posts/ai-video-multi-aspect-ratio-deliverables/">The multi-aspect deliverables post</a> covers planning the safe area across formats so a title does not end up cropped in the square version.</p>
+<h2 id="step-3-add-logos-from-the-real-file">Step 3: Add logos from the real file</h2>
+<p>Never ask a generator to draw a logo. Place the brand's own file as a layer and, if it needs to sit on a surface in the scene, use the editor's tracking or corner-pin tools so it follows the movement. A short, slow camera move makes this much easier, which is one more reason to keep each shot to one move, as described in <a href="/omong-studio-journal/posts/ai-video-camera-movement-one-move/">the camera movement post</a>.</p>
+<p>If tracking is not working on a shot, a static logo in a corner of the frame is usually better than a wobbly one on the product.</p>
+<h2 id="step-4-build-a-text-style-once">Step 4: Build a text style once</h2>
+<p>Choose a typeface, sizes, colours and positions for hooks, captions, prices and end cards, and save them as presets in your editor. For a repeat client, put the same details on their style sheet so every new video starts from the same look; <a href="/omong-studio-journal/posts/ai-video-repeat-client-style-sheet/">the repeat-client style sheet post</a> shows what to record. Consistent type does a lot of the work of making separately generated shots feel like one piece.</p>
+<h2 id="step-5-check-the-words-before-delivery">Step 5: Check the words before delivery</h2>
+<p>Add a text pass to your final QC:</p>
+<ul class="checklist"><li class="todo">Every word is spelt correctly, including the brand and product names</li><li class="todo">Prices, dates and offers match the client's brief</li><li class="todo">No leftover generated letters or fake logos remain in the background</li><li class="todo">Titles sit inside the safe area in every aspect ratio</li><li class="todo">Captions match the voiceover</li><li class="todo">Text stays on screen long enough to read</li></ul>
+<p><a href="/omong-studio-journal/posts/ai-video-pre-delivery-qc-pass/">The pre-delivery QC post</a> has the rest of the checklist this slots into.</p>
+<h2 id="what-about-text-the-scene-genuinely-needs-like-a-street-sign">What about text the scene genuinely needs, like a street sign?</h2>
+<p>If the words matter to the story, generate the sign blank and add the text in the edit, tracked to the surface. If they do not matter, keep them blurred, out of focus or out of frame. Background gibberish is one of the quickest giveaways that a shot was generated, and shallow focus hides it cheaply.</p>
+<h2 id="does-this-also-apply-to-translated-versions">Does this also apply to translated versions?</h2>
+<p>Yes, and it is where the workflow pays off most. When every word is an edit layer, a new language means swapping text and voiceover rather than regenerating footage. <a href="/omong-studio-journal/posts/localise-vertical-ad-captions-voiceover/">The localisation post</a> walks through that process, and a saved voice in <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener" class="inline-tool">ElevenLabs</a> keeps the narration consistent across versions. For client sign-off on titles and offers before the edit, <a href="https://gamma.app/" rel="nofollow sponsored noopener" class="inline-tool">Gamma</a> can turn the planned text into a short review deck.</p>
+<h2 id="where-kits-fit">Where kits fit</h2>
+<p>For product spots, the <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> includes a shot-list builder where a column for on-screen text per beat makes it clear which frames need reserved space. For episodic shorts, the <a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">AI Short-Form Character &amp; Motion Transfer Kit</a> includes an episode storyboard sheet that can carry the hook and caption plan next to each shot.</p>
+<h2 id="let-the-edit-own-the-words">Let the edit own the words</h2>
+<p>Ask for clean surfaces, leave room, place logos from real files, keep one text style and check every word before delivery. The generator handles the picture; the edit handles anything that has to be read. That split keeps the text sharp, correct and cheap to change.</p>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-location-reference-sheet/">The Same Room in Every Shot: Building a Location Reference Sheet for AI Video</a><span>Short-Form Production · 6 min</span></li><li><a href="/omong-studio-journal/posts/ai-video-shot-sizes-coverage/">Wide, Medium, Close: Planning Shot Sizes So an AI Video Sequence Reads</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#why-does-text-in-ai-generated-video-come-out-wrong">Why does text in AI-generated video come out wrong?</a></li><li class="lvl2"><a href="#the-rule-generate-clean-add-text-later">The rule: generate clean, add text later</a></li><li class="lvl2"><a href="#step-1-ask-for-blank-surfaces">Step 1: Ask for blank surfaces</a></li><li class="lvl2"><a href="#step-2-reserve-space-for-the-words">Step 2: Reserve space for the words</a></li><li class="lvl2"><a href="#step-3-add-logos-from-the-real-file">Step 3: Add logos from the real file</a></li><li class="lvl2"><a href="#step-4-build-a-text-style-once">Step 4: Build a text style once</a></li><li class="lvl2"><a href="#step-5-check-the-words-before-delivery">Step 5: Check the words before delivery</a></li><li class="lvl2"><a href="#what-about-text-the-scene-genuinely-needs-like-a-street-sign">What about text the scene genuinely needs, like a street sign?</a></li><li class="lvl2"><a href="#does-this-also-apply-to-translated-versions">Does this also apply to translated versions?</a></li><li class="lvl2"><a href="#where-kits-fit">Where kits fit</a></li><li class="lvl2"><a href="#let-the-edit-own-the-words">Let the edit own the words</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>
