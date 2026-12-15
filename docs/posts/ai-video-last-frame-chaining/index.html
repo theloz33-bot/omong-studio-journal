@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Frame, First Frame: Chaining AI Video Shots into a Longer Continuous Take · Omong Studio</title>
+<meta name="description" content="A practical workflow for extending AI video beyond a single short generation by using the last frame of one clip as the first frame of the next, with checks for drift and ways to hide the seams.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-last-frame-chaining/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Last Frame, First Frame: Chaining AI Video Shots into a Longer Continuous Take · Omong Studio">
+<meta property="og:description" content="A practical workflow for extending AI video beyond a single short generation by using the last frame of one clip as the first frame of the next, with checks for drift and ways to hide the seams.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-last-frame-chaining/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Last Frame, First Frame: Chaining AI Video Shots into a Longer Continuous Take · Omong Studio">
+<meta name="twitter:description" content="A practical workflow for extending AI video beyond a single short generation by using the last frame of one clip as the first frame of the next, with checks for drift and ways to hide the seams.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Last Frame, First Frame: Chaining AI Video Shots into a Longer Continuous Take", "description": "A practical workflow for extending AI video beyond a single short generation by using the last frame of one clip as the first frame of the next, with checks for drift and ways to hide the seams.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-last-frame-chaining/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "AI video, image to video, shot extension, continuity, editing, short-form", "wordCount": 1253}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is last-frame chaining in AI video?", "acceptedAnswer": {"@type": "Answer", "text": "It is using an image-to-video generation repeatedly. Clip one ends on a frame; you export that frame as a still image and use it as the start image for clip two, with a prompt that continues the same motion. Clip two ends on a new frame, which starts clip three, and so on. Joined in order, the clips read as one longer take because each one begins exactly where the last one stopped."}}, {"@type": "Question", "name": "How do you stop drift over several links?", "acceptedAnswer": {"@type": "Answer", "text": "Drift accumulates because every link copies the small errors of the frame before it. A few habits slow it down:"}}, {"@type": "Question", "name": "Does chaining work for talking characters?", "acceptedAnswer": {"@type": "Answer", "text": "It can, but it is the hardest case. A face that drifts slightly across a landscape shot is easy to miss; a face that changes while someone speaks is not. For dialogue, shorter shots with cuts between them are usually safer than one chained take, and lip-sync is easier to judge shot by shot. The talking-head post lists the failure modes to check."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>Last Frame, First Frame: Chaining AI Video Shots into a Longer Continuous Take</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>To build a longer continuous take from short AI clips, export the last clean frame of each clip, use it as the start image for the next generation with the same prompt and one consistent motion, and hide the joins with a cut, cutaway or short overlap in the edit.</p></aside>
+    <p class="meta"><time datetime="2026-12-15">December 15, 2026</time> · 6 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#what-is-last-frame-chaining-in-ai-video">What is last-frame chaining in AI video?</a><a href="#plan-the-move-before-the-first-link">Plan the move before the first link</a><a href="#export-the-right-frame">Export the right frame</a><a href="#keep-the-prompt-stable">Keep the prompt stable</a><a href="#how-do-you-stop-drift-over-several-links">How do you stop drift over several links?</a><a href="#hiding-the-joins">Hiding the joins</a><a href="#does-chaining-work-for-talking-characters">Does chaining work for talking characters?</a><a href="#sound-across-the-chain">Sound across the chain</a><a href="#where-kits-fit">Where kits fit</a><a href="#a-quick-checklist">A quick checklist</a><a href="#chain-on-purpose">Chain on purpose</a></div></details>
+  <div class="prose">
+    <p class="lede">A client wants one slow push-in from the doorway to the product on the table, unbroken. The generator gives you a short clip, and the move stops halfway across the room. Generating a longer version from the text prompt alone gives you a different room. The usual answer is chaining: take the last frame of the clip you like and hand it to the generator as the first frame of the next one.</p>
+<p>It sounds simple, and the first link usually works. By the third or fourth link, though, faces soften, colours shift and the room slowly rearranges itself. This post covers how to chain shots so the result still holds together, and when not to chain at all.</p>
+<h2 id="what-is-last-frame-chaining-in-ai-video">What is last-frame chaining in AI video?</h2>
+<p>It is using an image-to-video generation repeatedly. Clip one ends on a frame; you export that frame as a still image and use it as the start image for clip two, with a prompt that continues the same motion. Clip two ends on a new frame, which starts clip three, and so on. Joined in order, the clips read as one longer take because each one begins exactly where the last one stopped.</p>
+<p>Many generators offer a start-image option, and some also accept an end image. Check what your tool supports before planning a long chain around it.</p>
+<h2 id="plan-the-move-before-the-first-link">Plan the move before the first link</h2>
+<p>Chaining works best when the whole move is decided up front. Write it as a single line, then split it into links:</p>
+<div class="table-wrap"><table><thead><tr><th>Link</th><th>Starts on</th><th>Motion</th><th>Ends on</th></tr></thead><tbody><tr><td>1</td><td>Doorway, wide</td><td>Slow push forward</td><td>Middle of the room</td></tr><tr><td>2</td><td>Last frame of link 1</td><td>Same push, same speed</td><td>Table edge</td></tr><tr><td>3</td><td>Last frame of link 2</td><td>Same push, slight tilt down</td><td>Product, medium close</td></tr></tbody></table></div>
+<p>Keep <strong>one camera move for the whole chain</strong>. Changing direction or speed between links is where joins become visible. If the move genuinely changes, that is usually a new shot, and a cut will serve you better than a chain. The <a href="/omong-studio-journal/posts/ai-video-camera-movement-one-move/">one-move-per-shot post</a> explains why a single clear move generates more reliably.</p>
+<h2 id="export-the-right-frame">Export the right frame</h2>
+<p>The very last frame of a clip is not always the best one to continue from. Motion blur, a half-finished blink or a soft frame in the final moments will be copied into the next link and then exaggerated.</p>
+<ul><li>Scrub the last second and pick the <strong>last clean, sharp frame</strong> rather than the literal final one.</li><li>Export it at the clip's full resolution, as a lossless image if your editor allows it.</li><li>Note the frame you used in your <a href="/omong-studio-journal/posts/ai-generation-log-regenerate-shots/">generation log</a> so the chain can be rebuilt later.</li><li>Trim the clip in the edit at the same frame, so the join lines up exactly.</li></ul>
+<h2 id="keep-the-prompt-stable">Keep the prompt stable</h2>
+<p>Each link should be generated with the <strong>same core prompt</strong>: subject, location, lighting, lens and style. Only the motion description changes, and only if the plan says so. Rewriting the prompt freely between links invites the model to reinterpret the scene.</p>
+<p>Your references still matter. If you built a <a href="/omong-studio-journal/posts/ai-video-location-reference-sheet/">location reference sheet</a> or a <a href="/omong-studio-journal/posts/ai-product-video-reference-pack/">product reference pack</a>, keep using the same wording and, where the tool allows extra references, the same images.</p>
+<h2 id="how-do-you-stop-drift-over-several-links">How do you stop drift over several links?</h2>
+<p>Drift accumulates because every link copies the small errors of the frame before it. A few habits slow it down:</p>
+<ol><li><strong>Keep chains short.</strong> Treat each extra link as a risk and stop as soon as the move is long enough.</li><li><strong>Compare every link against the first frame,</strong> not just against the previous link. Put them side by side and check faces, product details, colour and the layout of the room.</li><li><strong>Re-anchor when it slips.</strong> If the product or a face has drifted, go back to an earlier clean frame, or start the next link from a corrected still instead of the drifted one.</li><li><strong>Match colour after, not during.</strong> Small colour shifts between links are easier to fix with a grade than with prompts. The <a href="/omong-studio-journal/posts/ai-shot-color-match-look/">colour matching post</a> has a two-pass method.</li></ol>
+<h2 id="hiding-the-joins">Hiding the joins</h2>
+<p>Even a good chain can show a tiny jump where two clips meet. You have three main options in the edit:</p>
+<ul><li><strong>A short overlap.</strong> If both clips cover the same moment for a few frames, a very short dissolve across the join can smooth a small change in texture or light.</li><li><strong>A cutaway.</strong> Cut to an insert for a beat, then come back into the next link. The viewer does not compare the two sides of the join directly. <a href="/omong-studio-journal/posts/ai-video-cutaways-insert-shots/">Cutaways and insert shots</a> covers how to plan these.</li><li><strong>A motivated cut.</strong> Sometimes the honest answer is that it should be two shots. A clean cut on movement often looks more intentional than a long take with a visible wobble.</li></ul>
+<p>Leave room at each end of every link as well. <a href="/omong-studio-journal/posts/ai-video-shot-handles-trim-room/">Head and tail handles</a> give you frames to trim when the join needs adjusting.</p>
+<h2 id="does-chaining-work-for-talking-characters">Does chaining work for talking characters?</h2>
+<p>It can, but it is the hardest case. A face that drifts slightly across a landscape shot is easy to miss; a face that changes while someone speaks is not. For dialogue, shorter shots with cuts between them are usually safer than one chained take, and lip-sync is easier to judge shot by shot. The <a href="/omong-studio-journal/posts/ai-talking-head-lip-sync/">talking-head post</a> lists the failure modes to check.</p>
+<h2 id="sound-across-the-chain">Sound across the chain</h2>
+<p>A chained move should sound continuous too. Lay one ambience bed and one music cue across the whole take instead of per-link audio, so the ear does not hear the joins. If the take carries narration, record it as one continuous read; a consistent saved voice in <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener" class="inline-tool">ElevenLabs</a> helps when the line has to be regenerated later. When a client needs to approve the planned move first, a short storyboard deck in <a href="https://gamma.app/" rel="nofollow sponsored noopener" class="inline-tool">Gamma</a> showing each link's start and end frame makes the plan easy to review.</p>
+<h2 id="where-kits-fit">Where kits fit</h2>
+<p>For product spots, the <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> includes a shot-list builder where each link of a chain can sit on its own row with its start and end frame. For character-led shorts, the <a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">AI Short-Form Character &amp; Motion Transfer Kit</a> keeps character sheets and episode storyboards together, which helps when you need to re-anchor a drifting face.</p>
+<h2 id="a-quick-checklist">A quick checklist</h2>
+<ul class="checklist"><li class="todo">One camera move planned for the whole chain</li><li class="todo">Links split on paper with start and end frames</li><li class="todo">Last clean frame exported at full resolution</li><li class="todo">Same core prompt and references for every link</li><li class="todo">Each link compared with the first frame, not just the previous one</li><li class="todo">Joins trimmed on the exported frame, with handles</li><li class="todo">One ambience bed and music cue across the whole take</li><li class="todo">Frame choices recorded in the generation log</li></ul>
+<h2 id="chain-on-purpose">Chain on purpose</h2>
+<p>Chaining is a way to get one longer move out of tools that think in short clips. Plan the move first, continue from clean frames, keep the prompt still and stop before drift wins. When a join cannot be hidden, cut. A confident cut beats a long take that wobbles.</p>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-on-screen-text-in-edit/">Keep Text Out of the Generated Frame: Adding Titles, Labels and Logos in the Edit</a><span>Short-Form Production · 5 min</span></li><li><a href="/omong-studio-journal/posts/ai-video-location-reference-sheet/">The Same Room in Every Shot: Building a Location Reference Sheet for AI Video</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#what-is-last-frame-chaining-in-ai-video">What is last-frame chaining in AI video?</a></li><li class="lvl2"><a href="#plan-the-move-before-the-first-link">Plan the move before the first link</a></li><li class="lvl2"><a href="#export-the-right-frame">Export the right frame</a></li><li class="lvl2"><a href="#keep-the-prompt-stable">Keep the prompt stable</a></li><li class="lvl2"><a href="#how-do-you-stop-drift-over-several-links">How do you stop drift over several links?</a></li><li class="lvl2"><a href="#hiding-the-joins">Hiding the joins</a></li><li class="lvl2"><a href="#does-chaining-work-for-talking-characters">Does chaining work for talking characters?</a></li><li class="lvl2"><a href="#sound-across-the-chain">Sound across the chain</a></li><li class="lvl2"><a href="#where-kits-fit">Where kits fit</a></li><li class="lvl2"><a href="#a-quick-checklist">A quick checklist</a></li><li class="lvl2"><a href="#chain-on-purpose">Chain on purpose</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>
