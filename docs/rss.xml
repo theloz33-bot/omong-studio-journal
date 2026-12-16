@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Record the Voiceover First: Timing an AI Video Edit to the Narration Track</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-voiceover-first-timing/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-voiceover-first-timing/</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>When a short AI video is carried by narration, lock the voiceover before generating most of the footage. The finished read tells you how long each shot needs to be, where the cuts fall and which lines need a visual, so you generate to fit instead of stretching clips afterwards.</description>
+  </item>
   <item>
     <title>Last Frame, First Frame: Chaining AI Video Shots into a Longer Continuous Take</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-last-frame-chaining/</link>
