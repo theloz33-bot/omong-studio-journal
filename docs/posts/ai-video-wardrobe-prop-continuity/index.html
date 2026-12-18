@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wardrobe and Prop Continuity in AI Video: Keeping Clothes and Objects Consistent Across Cuts · Omong Studio</title>
+<meta name="description" content="A practical workflow for keeping clothes, accessories and held props consistent across AI video shots: choosing generator-friendly outfits, locking a wardrobe and prop sheet, writing reusable prompt blocks, and masking minor drift in the edit.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-wardrobe-prop-continuity/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Wardrobe and Prop Continuity in AI Video: Keeping Clothes and Objects Consistent Across Cuts · Omong Studio">
+<meta property="og:description" content="A practical workflow for keeping clothes, accessories and held props consistent across AI video shots: choosing generator-friendly outfits, locking a wardrobe and prop sheet, writing reusable prompt blocks, and masking minor drift in the edit.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-wardrobe-prop-continuity/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wardrobe and Prop Continuity in AI Video: Keeping Clothes and Objects Consistent Across Cuts · Omong Studio">
+<meta name="twitter:description" content="A practical workflow for keeping clothes, accessories and held props consistent across AI video shots: choosing generator-friendly outfits, locking a wardrobe and prop sheet, writing reusable prompt blocks, and masking minor drift in the edit.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-18">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Wardrobe and Prop Continuity in AI Video: Keeping Clothes and Objects Consistent Across Cuts", "description": "A practical workflow for keeping clothes, accessories and held props consistent across AI video shots: choosing generator-friendly outfits, locking a wardrobe and prop sheet, writing reusable prompt blocks, and masking minor drift in the edit.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-wardrobe-prop-continuity/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "AI video, continuity, wardrobe, props, prompting, short-form", "wordCount": 1285}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do clothes and props drift more than faces?", "acceptedAnswer": {"@type": "Answer", "text": "Because prompts and reference sheets usually spend all their specificity on the face and leave outfits and objects vague. Writing \"casual jacket\" or \"holding a cup\" lets the model fill in a different collar, fabric or colour on every shot. Held props are harder still: hands move, fingers wrap around objects, and the model has to infer both the object's shape and which hand owns it from a single frame."}}, {"@type": "Question", "name": "How do you keep held props in the same hand across cuts?", "acceptedAnswer": {"@type": "Answer", "text": "State the hand, the action and the resting state explicitly on both the shot list and the prompt, and keep the prop out of frames where it is not needed."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>Wardrobe and Prop Continuity in AI Video: Keeping Clothes and Objects Consistent Across Cuts</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>Keep AI video wardrobe and props consistent by choosing simple, low-detail silhouettes, locking a single reference sheet, pasting identical item descriptions into every prompt, and using framing or cutaways to hide minor drift.</p></aside>
+    <p class="meta"><time datetime="2026-12-18">December 18, 2026</time> · 6 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#why-do-clothes-and-props-drift-more-than-faces">Why do clothes and props drift more than faces?</a><a href="#step-1-pick-generator-friendly-wardrobe-before-writing-prompts">Step 1: Pick generator-friendly wardrobe before writing prompts</a><a href="#step-2-lock-a-wardrobe-and-prop-sheet-alongside-the-character">Step 2: Lock a wardrobe and prop sheet alongside the character</a><a href="#how-do-you-keep-held-props-in-the-same-hand-across-cuts">How do you keep held props in the same hand across cuts?</a><a href="#step-3-check-continuity-on-the-shot-list-before-generating">Step 3: Check continuity on the shot list before generating</a><a href="#step-4-use-framing-and-sound-to-mask-minor-drift-in-the-edit">Step 4: Use framing and sound to mask minor drift in the edit</a><a href="#where-kits-fit">Where kits fit</a><a href="#a-quick-checklist">A quick checklist</a><a href="#lock-the-look-before-the-camera-rolls">Lock the look before the camera rolls</a></div></details>
+  <div class="prose">
+    <p class="lede">A character walks into a café wearing a dark olive jacket and carrying a canvas tote. In the medium shot, the jacket turns navy and grows a chest pocket. In the close-up, the tote strap vanishes and the paper cup in their right hand is suddenly ceramic and sitting in their left. Even when the face stays recognisable, the sequence feels stitched together from different shoots.</p>
+<p>Faces get most of the attention in AI video workflows, and for good reason. Once your character sheet is steady, though, wardrobe and props are usually the next place continuity breaks. Every extra button, pattern, logo or hand-held object gives the generator one more detail to reinvent on the next take.</p>
+<h2 id="why-do-clothes-and-props-drift-more-than-faces">Why do clothes and props drift more than faces?</h2>
+<p>Because prompts and reference sheets usually spend all their specificity on the face and leave outfits and objects vague. Writing "casual jacket" or "holding a cup" lets the model fill in a different collar, fabric or colour on every shot. Held props are harder still: hands move, fingers wrap around objects, and the model has to infer both the object's shape and which hand owns it from a single frame.</p>
+<p>You cannot force identical fabric folds across separate generations, but you can shrink the space where the model improvises.</p>
+<h2 id="step-1-pick-generator-friendly-wardrobe-before-writing-prompts">Step 1: Pick generator-friendly wardrobe before writing prompts</h2>
+<p>Continuity gets easier when you design the outfit for the model instead of fighting it later.</p>
+<ul><li><strong>Solid colours over prints.</strong> Stripes, plaid, small florals and graphic tees warp or scramble across cuts. Stick to solid, matte fabrics with clear separation from the background.</li><li><strong>Simple silhouettes.</strong> One outer layer with a distinct shape—a crewneck sweater, a plain hoodie, a structured coat—holds together better than layered scarves, chains and open zippers.</li><li><strong>No small text or logos.</strong> Brand marks on hats, bags or mugs turn into garbled letters the moment the camera moves. Keep props clean and unbranded.</li><li><strong>Clear contrast.</strong> Avoid dressing a character in the same tone as the wall or chair behind them so garment edges stay intact.</li></ul>
+<p>If a brief requires a specific branded product, treat it as a hero asset and build a dedicated reference rather than hoping text prompts will carry it. The <a href="/omong-studio-journal/posts/ai-product-video-reference-pack/">product video reference pack guide</a> covers how to set that up.</p>
+<h2 id="step-2-lock-a-wardrobe-and-prop-sheet-alongside-the-character">Step 2: Lock a wardrobe and prop sheet alongside the character</h2>
+<p>Do not rely on memory or scattered earlier frames. Before generating scene shots, build one clean reference set pairing the character with the exact outfit and props for that scene:</p>
+<ol><li><strong>Full-body and waist-up outfit stills</strong> in neutral light, showing neckline, sleeves, hem and bag strap clearly.</li><li><strong>Isolated prop stills</strong> for any object appearing in more than one shot—a mug, notebook, phone case or glasses—on a plain background.</li><li><strong>A one-line outfit block</strong> saved in your notes and pasted verbatim into every prompt for that scene.</li></ol>
+<p>A reusable block might read: <code>wearing a matte olive crewneck sweater, dark charcoal trousers, no jewellery, carrying a plain beige canvas tote on the left shoulder</code>. Notice it includes colour, finish, silhouette and explicit exclusions (<code>no jewellery</code>) so close-ups stop inventing watches or earrings.</p>
+<p>Store this sheet next to your <a href="/omong-studio-journal/posts/consistent-ai-characters-9-16-short-form/">consistent AI character sheet</a> and <a href="/omong-studio-journal/posts/ai-video-location-reference-sheet/">location reference sheet</a> in the same scene folder.</p>
+<h2 id="how-do-you-keep-held-props-in-the-same-hand-across-cuts">How do you keep held props in the same hand across cuts?</h2>
+<p>State the hand, the action and the resting state explicitly on both the shot list and the prompt, and keep the prop out of frames where it is not needed.</p>
+<ul><li><strong>Assign one hand for the whole scene.</strong> If the character holds a takeaway cup in their right hand in the wide shot, note "cup in right hand" on the shot list and repeat it in the medium shot prompt.</li><li><strong>Let props enter or leave on a cut.</strong> The simplest way to avoid a morphing prop is not to carry it through every shot. Show the character setting the bag down in an insert, then shoot the conversation hands-free.</li><li><strong>Use tight inserts for hero props.</strong> Rather than asking one medium shot for a clean face, natural fingers and a sharp object at once, shoot the face and shoulders cleanly, then cut to a dedicated close-up of the hand holding the object. The <a href="/omong-studio-journal/posts/ai-video-cutaways-insert-shots/">cutaways and insert shots guide</a> shows how these bridges hide continuity jumps.</li></ul>
+<h2 id="step-3-check-continuity-on-the-shot-list-before-generating">Step 3: Check continuity on the shot list before generating</h2>
+<p>Scan the shot list for every transition where an outfit or prop crosses a cut:</p>
+<div class="table-wrap"><table><thead><tr><th>Cut transition</th><th>What viewers notice first</th><th>How to protect it</th></tr></thead><tbody><tr><td>Wide → Medium</td><td>Coat colour, neckline, bag strap</td><td>Reuse the exact outfit block and reference still</td></tr><tr><td>Medium → Close-up</td><td>Collar shape, glasses, earrings</td><td>Explicitly exclude extra accessories</td></tr><tr><td>Medium → Insert</td><td>Sleeve cuff colour, hand side, object shape</td><td>Match sleeve wording and state left or right hand</td></tr><tr><td>Scene A → Scene B</td><td>Intentional vs accidental change</td><td>Change clothes only when time or place shifts</td></tr></tbody></table></div>
+<p>During batch review, check wardrobe and props in your first reject pass—before keeping a take with great facial motion but the wrong jacket. Pairing this with a <a href="/omong-studio-journal/posts/ai-video-shot-continuity-cuts/">shot continuity cut review</a> catches flipped hands and mismatched sleeves before the timeline.</p>
+<h2 id="step-4-use-framing-and-sound-to-mask-minor-drift-in-the-edit">Step 4: Use framing and sound to mask minor drift in the edit</h2>
+<p>Even with clean references, small details like a pocket flap or cuff shade will sometimes shift. If the edit handles it cleanly, you do not need another generation pass:</p>
+<ul><li><strong>Punch in slightly</strong> when a drifting lower-body detail or strap sits near the frame edge.</li><li><strong>Cut on motion.</strong> Cutting as the character turns or reaches keeps the eye on movement instead of collar stitching.</li><li><strong>Bridge with an insert.</strong> A clean prop close-up or room detail breaks direct comparison between two shots whose fabric texture drifted slightly.</li><li><strong>Let audio carry the seam.</strong> A steady voiceover—generated line by line in <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener" class="inline-tool">ElevenLabs</a> so pacing stays locked across cuts—pulls attention through the story rather than leaving silence to inspect sleeves.</li></ul>
+<p>If a client needs to sign off on outfits and props before you generate the scene, drop the wardrobe stills, prop stills and outfit block into a short <a href="https://gamma.app/" rel="nofollow sponsored noopener" class="inline-tool">Gamma</a> deck. Approving the look on a few slides beats regenerating half a scene over a jacket colour.</p>
+<h2 id="where-kits-fit">Where kits fit</h2>
+<p>For episodic 9:16 series with recurring outfits, the <a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">AI Short-Form Character &amp; Motion Transfer Kit</a> includes three-view character prompts and storyboard sheets to lock look and wardrobe before generating. For product spots where a held object is the hero, the <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> pairs shot-list planning with lighting and material prompts so props keep a steady finish from wide shots to inserts.</p>
+<h2 id="a-quick-checklist">A quick checklist</h2>
+<ul class="checklist"><li class="todo">Solid, matte outfit with simple silhouette and no small prints or logos</li><li class="todo">Wardrobe and prop stills saved alongside the character reference sheet</li><li class="todo">One verbatim outfit block pasted into every shot prompt in the scene</li><li class="todo">Unwanted accessories explicitly excluded when not part of the look</li><li class="todo">Held props assigned to one hand on the shot list, or placed down on a cut</li><li class="todo">Hero objects separated into clean insert shots</li><li class="todo">Wardrobe and prop drift checked during the first reject pass</li></ul>
+<h2 id="lock-the-look-before-the-camera-rolls">Lock the look before the camera rolls</h2>
+<p>Wardrobe and prop continuity is mostly a pre-production habit. Simplify the outfit, freeze it on a reference sheet, describe it identically in every prompt, and isolate hero props into clean inserts. With fewer details left to guesswork, your cuts read as one continuous scene.</p>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-reviewing-takes-picking-keepers/">Choosing the Keeper: Reviewing a Batch of AI Video Takes Before the Edit</a><span>Short-Form Production · 6 min</span></li><li><a href="/omong-studio-journal/posts/ai-video-voiceover-first-timing/">Record the Voiceover First: Timing an AI Video Edit to the Narration Track</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#why-do-clothes-and-props-drift-more-than-faces">Why do clothes and props drift more than faces?</a></li><li class="lvl2"><a href="#step-1-pick-generator-friendly-wardrobe-before-writing-prompts">Step 1: Pick generator-friendly wardrobe before writing prompts</a></li><li class="lvl2"><a href="#step-2-lock-a-wardrobe-and-prop-sheet-alongside-the-character">Step 2: Lock a wardrobe and prop sheet alongside the character</a></li><li class="lvl2"><a href="#how-do-you-keep-held-props-in-the-same-hand-across-cuts">How do you keep held props in the same hand across cuts?</a></li><li class="lvl2"><a href="#step-3-check-continuity-on-the-shot-list-before-generating">Step 3: Check continuity on the shot list before generating</a></li><li class="lvl2"><a href="#step-4-use-framing-and-sound-to-mask-minor-drift-in-the-edit">Step 4: Use framing and sound to mask minor drift in the edit</a></li><li class="lvl2"><a href="#where-kits-fit">Where kits fit</a></li><li class="lvl2"><a href="#a-quick-checklist">A quick checklist</a></li><li class="lvl2"><a href="#lock-the-look-before-the-camera-rolls">Lock the look before the camera rolls</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Wardrobe and Prop Continuity in AI Video: Keeping Clothes and Objects Consistent Across Cuts</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-wardrobe-prop-continuity/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-wardrobe-prop-continuity/</guid>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Viewers notice a coat that changes colour or a cup that switches hands faster than a small background shift. Fixing wardrobe and prop continuity starts before generation: choose simple silhouettes, lock a reference sheet, reuse one prompt block, and hide minor drift with smart framing.</description>
+  </item>
   <item>
     <title>Choosing the Keeper: Reviewing a Batch of AI Video Takes Before the Edit</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-reviewing-takes-picking-keepers/</link>
