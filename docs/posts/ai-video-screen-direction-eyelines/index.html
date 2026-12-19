@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Direction and Eyelines in AI Video: Keeping Movement and Gazes Readable Across Cuts · Omong Studio</title>
+<meta name="description" content="A practical workflow for preserving screen direction, movement axis, and character eyelines across AI video cuts: planning a simple floor map, writing explicit directional prompts, matching gaze angles, and knowing when a horizontal flip in the edit actually works.">
+<link rel="canonical" href="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-screen-direction-eyelines/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Omong Studio">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Screen Direction and Eyelines in AI Video: Keeping Movement and Gazes Readable Across Cuts · Omong Studio">
+<meta property="og:description" content="A practical workflow for preserving screen direction, movement axis, and character eyelines across AI video cuts: planning a simple floor map, writing explicit directional prompts, matching gaze angles, and knowing when a horizontal flip in the edit actually works.">
+<meta property="og:url" content="https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-screen-direction-eyelines/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Screen Direction and Eyelines in AI Video: Keeping Movement and Gazes Readable Across Cuts · Omong Studio">
+<meta name="twitter:description" content="A practical workflow for preserving screen direction, movement axis, and character eyelines across AI video cuts: planning a simple floor map, writing explicit directional prompts, matching gaze angles, and knowing when a horizontal flip in the edit actually works.">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" href="/omong-studio-journal/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Omong Studio" href="/omong-studio-journal/rss.xml">
+<link rel="stylesheet" href="/omong-studio-journal/assets/style.css">
+
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+<meta name="author" content="Omong Studio">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Screen Direction and Eyelines in AI Video: Keeping Movement and Gazes Readable Across Cuts", "description": "A practical workflow for preserving screen direction, movement axis, and character eyelines across AI video cuts: planning a simple floor map, writing explicit directional prompts, matching gaze angles, and knowing when a horizontal flip in the edit actually works.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-screen-direction-eyelines/"}, "author": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "publisher": {"@type": "Organization", "name": "Omong Studio", "url": "https://theloz33-bot.github.io/omong-studio-journal/"}, "articleSection": "Short-Form Production", "keywords": "AI video, screen direction, eyelines, continuity, editing, short-form", "wordCount": 1290}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do eyelines and movement feel jarring across AI video cuts?", "acceptedAnswer": {"@type": "Answer", "text": "Because the viewer's brain builds a mental map from the first shot and expects the next cut to obey it. If a subject moves from frame-left to frame-right, the audience reads that as forward progress toward a destination. When the next shot reverses that direction without showing the character turn around, it looks like they turned back. The same happens with gazes: if Character A looks toward frame-right to speak to Character B, Character B needs to look toward frame-left so their eyes appear to meet across the cut."}}, {"@type": "Question", "name": "Can you fix a flipped AI video shot by mirroring it in the edit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as long as the frame contains no readable text, recognizable logos, or strongly asymmetric wardrobe and props. A horizontal flip in your timeline is the fastest rescue when an otherwise great take faces the wrong way. Before you mirror a clip, check every corner for signage, watches, parted hair, buttoned collars, or a held prop that would suddenly switch hands. If mirroring breaks wardrobe or prop continuity, regenerate the shot or cover the transition with a neutral insert instead."}}]}</script>
+</head>
+<body class="layout-post">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/omong-studio-journal/" aria-label="Omong Studio — home">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><span>Omong Studio</span><em>Field notes on AI short-form, music videos and tiny tools</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/omong-studio-journal/" aria-current="page">Journal</a>
+<a href="/omong-studio-journal/services/">Hire</a>
+<a href="/omong-studio-journal/about/">About</a>
+<a href="/omong-studio-journal/disclosure/">Disclosure</a>
+<a href="/omong-studio-journal/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<article class="post">
+  <nav class="crumbs"><a href="/omong-studio-journal/">Journal</a> / <a href="/omong-studio-journal/category/short-form-production/">Short-Form Production</a></nav>
+  <header class="post-head">
+    <h1>Screen Direction and Eyelines in AI Video: Keeping Movement and Gazes Readable Across Cuts</h1>
+    <aside class="tldr" aria-label="TL;DR"><p class="tldr-label">TL;DR</p><p>Keep AI video cuts spatially readable by deciding movement direction and eyelines on a simple floor map before generation, writing explicit frame-left and frame-right cues in every prompt, and using neutral bridge shots or careful edits when a take flips.</p></aside>
+    <p class="meta"><time datetime="2026-12-19">December 19, 2026</time> · 6 min read · Omong Studio</p>
+  </header>
+  <details class="jump" open><summary>In this guide</summary><div class="jump-links"><a href="#why-do-eyelines-and-movement-feel-jarring-across-ai-video-cuts">Why do eyelines and movement feel jarring across AI video cuts?</a><a href="#1-sketch-a-thirty-second-floor-map-before-writing-prompts">1. Sketch a thirty-second floor map before writing prompts</a><a href="#2-write-direction-in-camera-terms-not-character-terms">2. Write direction in camera terms, not character terms</a><a href="#3-match-eyeline-height-as-well-as-horizontal-direction">3. Match eyeline height as well as horizontal direction</a><a href="#4-use-neutral-bridge-shots-when-you-need-to-reset-direction">4. Use neutral bridge shots when you need to reset direction</a><a href="#can-you-fix-a-flipped-ai-video-shot-by-mirroring-it-in-the-edit">Can you fix a flipped AI video shot by mirroring it in the edit?</a><a href="#related-reads">Related reads</a><a href="#pre-generation-checklist">Pre-generation checklist</a></div></details>
+  <div class="prose">
+    <p class="lede">Viewers can forgive a slight shift in background texture or a brief softening of detail. What pulls them out of a short-form video instantly is a broken sense of space: a runner heading toward the right edge of the frame in shot one and suddenly charging toward the left in shot two, or two people in a conversation who appear to be looking at the same empty wall instead of each other.</p>
+<p>In live-action production, camera teams prevent this with a floor plan and the 180-degree rule. In AI video, every generation starts fresh unless you tell the model where the camera sits and which way the subject is moving or looking. Fixing screen direction and eyelines is much faster when you lock them before you generate your first clip.</p>
+<h2 id="why-do-eyelines-and-movement-feel-jarring-across-ai-video-cuts">Why do eyelines and movement feel jarring across AI video cuts?</h2>
+<p><strong>Because the viewer's brain builds a mental map from the first shot and expects the next cut to obey it.</strong> If a subject moves from frame-left to frame-right, the audience reads that as forward progress toward a destination. When the next shot reverses that direction without showing the character turn around, it looks like they turned back. The same happens with gazes: if Character A looks toward frame-right to speak to Character B, Character B needs to look toward frame-left so their eyes appear to meet across the cut.</p>
+<h2 id="1-sketch-a-thirty-second-floor-map-before-writing-prompts">1. Sketch a thirty-second floor map before writing prompts</h2>
+<p>You do not need storyboarding software to keep space consistent. A rough top-down sketch on paper or a simple slide in <a href="https://gamma.app/" rel="noopener">Gamma</a> is enough to anchor every shot in a sequence.</p>
+<p>Mark three things on the map:</p>
+<ul><li><strong>The line of action:</strong> an imaginary line connecting two characters, a character and a product, or the start and end of a walk.</li><li><strong>The camera side:</strong> pick one side of that line and keep every planned shot on that same side unless you include a clear moving shot that crosses over.</li><li><strong>Frame-left and frame-right labels:</strong> write down which edge of the frame each subject occupies from that camera side.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>Sequence type</th><th>Line of action</th><th>Consistent rule</th></tr></thead><tbody><tr><td>Walking or travel</td><td>Path from origin to destination</td><td>Keep travel moving left-to-right (or right-to-left) across consecutive cuts</td></tr><tr><td>Two-person dialogue</td><td>Line between Character A and Character B</td><td>Place A looking frame-right and B looking frame-left</td></tr><tr><td>Subject and product</td><td>Line between presenter and object on table</td><td>Keep the product on the same side of the presenter in wide and close shots</td></tr></tbody></table></div>
+<p>Locking this map takes less than a minute and removes guesswork when you move from your script to your shot list.</p>
+<h2 id="2-write-direction-in-camera-terms-not-character-terms">2. Write direction in camera terms, not character terms</h2>
+<p>AI video generators often confuse "her left" with "the left side of the image." Whenever direction matters, describe everything relative to the viewer's screen.</p>
+<ul><li><strong>Use explicit frame language:</strong> write "walks from frame-left toward frame-right," "faces three-quarters toward the right edge of the frame," or "looks off-camera toward the left side of the frame."</li><li><strong>Anchor the background edge:</strong> pair the gaze or movement with a visible landmark, such as "window on the left edge of the frame, wooden door on the right." When the model has a landmark to hold onto, it is less likely to mirror the room between takes.</li><li><strong>Keep one camera move per shot:</strong> a sweeping orbit can cross the line of action mid-clip and make the next cut impossible to match. Pair directional prompts with the single-move approach from <a href="/omong-studio-journal/posts/ai-video-camera-movement-one-move/">our camera movement guide</a>.</li></ul>
+<p>If you are building a recurring character or presenter series, keeping these directional rules alongside your character sheet makes batch generation much smoother. The <a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">AI Short-Form Character &amp; Motion Transfer Kit</a> includes reusable framing and orientation prompt blocks designed for multi-shot consistency.</p>
+<h2 id="3-match-eyeline-height-as-well-as-horizontal-direction">3. Match eyeline height as well as horizontal direction</h2>
+<p>Horizontal direction is only half of an eyeline match. Vertical height matters just as much, especially when cutting between a standing person and a seated person, or between a presenter and a product on a desk.</p>
+<ul><li><strong>Eye-level conversation:</strong> keep the lens at eye height for both sides so neither character appears to be staring at the other's forehead or chest.</li><li><strong>Presenter looking at a product:</strong> if the presenter looks down and to the right in a medium shot, the insert shot of the product should sit slightly lower in the frame or be angled so the viewer feels the same downward gaze.</li><li><strong>Direct-to-camera hooks:</strong> if a narrator speaks straight into the lens for the opening line and then turns to look at a prop, decide which side the prop sits on before generating the reaction shot.</li></ul>
+<p>When you pair dialogue or narration with <a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="noopener">ElevenLabs</a>, listening to the timing of each line before generating reaction shots helps you see exactly when a character should glance away or turn back toward the lens. For commercial setups where a hand, bottle, or device shares the frame with a presenter, the <a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">AI Product Commercial &amp; 3D Asset Prompt Studio</a> helps lock object placement and angle across wide and close coverage.</p>
+<h2 id="4-use-neutral-bridge-shots-when-you-need-to-reset-direction">4. Use neutral bridge shots when you need to reset direction</h2>
+<p>Sometimes you genuinely need a character to enter from the other side of the frame, or your best-looking AI take simply came out facing the wrong way and re-rolling is burning time. Instead of forcing a jarring cut, insert a <strong>neutral bridge shot</strong> that resets the viewer's mental map:</p>
+<ul><li><strong>Head-on or tail-away shot:</strong> the subject walks straight toward or straight away from the camera, which carries no left-right bias.</li><li><strong>Tight insert or cutaway:</strong> a close-up of hands opening a door, shoes stepping onto pavement, or a cup being set down breaks the spatial lock long enough that the next wide shot feels natural.</li><li><strong>Visible turn:</strong> a shot where the character clearly turns their head or body from one side to the other gives the audience permission to follow the new direction.</li></ul>
+<p>Planning one or two neutral inserts during coverage—just like we cover in <a href="/omong-studio-journal/posts/ai-video-shot-sizes-coverage/">our shot sizes and coverage workflow</a>—gives you an easy escape hatch in the edit.</p>
+<h2 id="can-you-fix-a-flipped-ai-video-shot-by-mirroring-it-in-the-edit">Can you fix a flipped AI video shot by mirroring it in the edit?</h2>
+<p><strong>Yes, as long as the frame contains no readable text, recognizable logos, or strongly asymmetric wardrobe and props.</strong> A horizontal flip in your timeline is the fastest rescue when an otherwise great take faces the wrong way. Before you mirror a clip, check every corner for signage, watches, parted hair, buttoned collars, or a held prop that would suddenly switch hands. If mirroring breaks wardrobe or prop continuity, regenerate the shot or cover the transition with a neutral insert instead.</p>
+<h2 id="related-reads">Related reads</h2>
+<p>For the surrounding continuity pieces that work alongside screen direction, see <a href="/omong-studio-journal/posts/ai-video-shot-continuity-cuts/">Keeping Shot Continuity Across AI Video Cuts</a> and <a href="/omong-studio-journal/posts/ai-video-wardrobe-prop-continuity/">Wardrobe and Prop Continuity in AI Video</a>.</p>
+<h2 id="pre-generation-checklist">Pre-generation checklist</h2>
+<ul class="checklist"><li class="todo">Sketch a quick top-down map with the line of action and camera side</li><li class="todo">Label frame-left and frame-right positions for each subject and prop</li><li class="todo">Write movement and gaze prompts in viewer-relative terms (frame-left / frame-right)</li><li class="todo">Anchor one background landmark to a specific side of the frame</li><li class="todo">Match vertical gaze angle between presenter shots and product inserts</li><li class="todo">Keep at least one neutral insert or head-on shot ready to bridge a direction reset</li><li class="todo">Inspect text, logos, and held props before ever mirroring a take in the edit</li></ul>
+  </div>
+  <section class="callout tool-box"><h2>Toolbox for this workflow</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some links in this box are affiliate links. If you subscribe through one, Omong Studio may earn a commission at no extra cost to you. These are tools used in the workflow above; nothing here is paid placement.</p></section>
+  <section class="kit-block">
+  <h2 class="rule">Kits from the studio</h2>
+  <p class="kit-note">Independent kits from the studio: prompt packs and templates that pair with the workflows in these posts.</p>
+  <div class="kit-grid">
+    <a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored">
+  <span class="kit-badge">Best for music videos</span>
+  <span class="kit-name">Cinematic AI MV & Suno v6 Prompt Vault</span>
+  <span class="kit-desc">60+ prompts for cinematic music-video shots, organised by shot type and section of a song.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for 9:16 series</span>
+  <span class="kit-name">AI Short-Form Character & Motion Transfer Kit</span>
+  <span class="kit-desc">30 three-view character prompts, a Seedance/Ludyte pipeline map and a storyboard tool for episodic shorts.</span>
+  <span class="kit-foot"><span class="kit-price">$17</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for spoken-word audio</span>
+  <span class="kit-name">Podcast & Faceless YouTube Audio Production Kit</span>
+  <span class="kit-desc">A single-file loudness planner and chain builder, 40 bed and voice prompts, and a 13-chapter speech mastering playbook.</span>
+  <span class="kit-foot"><span class="kit-price">$12</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored">
+  <span class="kit-badge">Best for product spots</span>
+  <span class="kit-name">AI Product Commercial & 3D Asset Prompt Studio</span>
+  <span class="kit-desc">A 30-second shot-list builder and 35 lighting and PBR prompts for product commercials, so the footage and the bed arrive on the same beat.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored">
+  <span class="kit-badge">Best for n8n, Make & Zapier</span>
+  <span class="kit-name">AI Automation Blueprint Pack</span>
+  <span class="kit-desc">32 buildable workflows with the guardrails, failure modes and run-cost math that say whether a workflow should exist at all.</span>
+  <span class="kit-foot"><span class="kit-price">$19</span><span class="kit-go">View kit &rarr;</span></span>
+</a><a class="kit-card" href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored">
+  <span class="kit-badge">Best for micro-tools</span>
+  <span class="kit-name">Vibe Coding Launch Kit</span>
+  <span class="kit-desc">5 single-file HTML templates plus 30 Claude and Cursor prompts for shipping a small tool in an afternoon.</span>
+  <span class="kit-foot"><span class="kit-price">$15</span><span class="kit-go">View kit &rarr;</span></span>
+</a>
+  </div>
+</section>
+  <section class="hire-strip hire-post">
+  <div class="hire-copy">
+    <p class="hire-eyebrow">Work with the studio</p>
+    <h2>Want this made for your brand instead of by you?</h2>
+    <p>Omong Studio takes commissions for long-form storytelling, 9:16 short-form ads and original brand songs. Pilots from $95, 2–3 business days, and a fixed quote in writing before any work starts.</p>
+  </div>
+  <a class="hire-cta" href="/omong-studio-journal/services/">See what a commission includes &rarr;</a>
+</section>
+  <section class="related"><h2 class="rule">Keep reading</h2><ul><li><a href="/omong-studio-journal/posts/ai-video-wardrobe-prop-continuity/">Wardrobe and Prop Continuity in AI Video: Keeping Clothes and Objects Consistent Across Cuts</a><span>Short-Form Production · 6 min</span></li><li><a href="/omong-studio-journal/posts/ai-video-reviewing-takes-picking-keepers/">Choosing the Keeper: Reviewing a Batch of AI Video Takes Before the Edit</a><span>Short-Form Production · 6 min</span></li></ul></section>
+  <p class="post-foot"><a href="/omong-studio-journal/">All posts</a></p>
+</article>
+<aside class="post-aside" aria-label="Sidebar"><nav class="side-box toc-box"><h2>In this article</h2><ul class="toc"><li class="lvl2"><a href="#why-do-eyelines-and-movement-feel-jarring-across-ai-video-cuts">Why do eyelines and movement feel jarring across AI video cuts?</a></li><li class="lvl2"><a href="#1-sketch-a-thirty-second-floor-map-before-writing-prompts">1. Sketch a thirty-second floor map before writing prompts</a></li><li class="lvl2"><a href="#2-write-direction-in-camera-terms-not-character-terms">2. Write direction in camera terms, not character terms</a></li><li class="lvl2"><a href="#3-match-eyeline-height-as-well-as-horizontal-direction">3. Match eyeline height as well as horizontal direction</a></li><li class="lvl2"><a href="#4-use-neutral-bridge-shots-when-you-need-to-reset-direction">4. Use neutral bridge shots when you need to reset direction</a></li><li class="lvl2"><a href="#can-you-fix-a-flipped-ai-video-shot-by-mirroring-it-in-the-edit">Can you fix a flipped AI video shot by mirroring it in the edit?</a></li><li class="lvl2"><a href="#related-reads">Related reads</a></li><li class="lvl2"><a href="#pre-generation-checklist">Pre-generation checklist</a></li></ul></nav>
+<div class="side-box"><h2>Toolbox</h2><ul class="tools"><li><a href="https://try.elevenlabs.io/j3vxlnhpi2d3" rel="nofollow sponsored noopener">ElevenLabs</a><span>Text-to-speech with saved voices, so a narrator sounds the same in episode 9 as in episode 1. Export a WAV per line and you get timings you can cut against.</span></li><li><a href="https://gamma.app/" rel="nofollow sponsored noopener">Gamma</a><span>Turns a shot list or a client brief into a presentable deck without opening a slide app. Useful when the storyboard has to be shown to someone else.</span></li></ul><p class="disclosure-mini">Some outbound links are affiliate links (no extra cost to you).</p></div>
+<div class="side-box"><h2>Studio kits</h2><ul class="mini-kits"><li><a href="https://lozzy36.gumroad.com/l/ai-mv-suno-prompt-vault" rel="noopener sponsored"><strong>Cinematic AI MV & Suno v6 Prompt Vault</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/ai-shortform-character-kit" rel="noopener sponsored"><strong>AI Short-Form Character & Motion Transfer Kit</strong><em>$17</em></a></li><li><a href="https://lozzy36.gumroad.com/l/podcast-faceless-audio-kit" rel="noopener sponsored"><strong>Podcast & Faceless YouTube Audio Production Kit</strong><em>$12</em></a></li><li><a href="https://lozzy36.gumroad.com/l/product-commercial-3d-studio" rel="noopener sponsored"><strong>AI Product Commercial & 3D Asset Prompt Studio</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/automation-blueprint-pack" rel="noopener sponsored"><strong>AI Automation Blueprint Pack</strong><em>$19</em></a></li><li><a href="https://lozzy36.gumroad.com/l/vibe-coding-launch-kit" rel="noopener sponsored"><strong>Vibe Coding Launch Kit</strong><em>$15</em></a></li></ul></div></aside>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">Omong Studio</p>
+    <p>Written and published by Omong Studio. No comment section, no newsletter pop-up — advertising and cookies are explained in the privacy policy.</p>
+    <p class="footer-links"><a href="/omong-studio-journal/services/">Hire the studio</a> · <a href="/omong-studio-journal/about/">About</a> · <a href="/omong-studio-journal/disclosure/">Disclosure</a> · <a href="/omong-studio-journal/privacy/">Privacy</a> · <a href="/omong-studio-journal/contact/">Contact</a> · <a href="/omong-studio-journal/rss.xml">RSS</a> · <span>&copy; 2026 Omong Studio</span></p>
+  </div>
+</footer>
+</body>
+</html>
