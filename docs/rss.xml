@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Pacing and Shot Duration in AI Video: Matching Cut Rhythm to the Hook, Middle, and Payoff</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-pacing-shot-duration/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-pacing-shot-duration/</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>When every clip in an AI video edit lasts roughly the same number of seconds, the piece feels flat even if every individual shot looks sharp. Varying shot duration by story beat—faster for visual hooks and transitions, steadier for key demonstrations and payoffs—keeps viewers locked in without exhausting them.</description>
+  </item>
   <item>
     <title>Screen Direction and Eyelines in AI Video: Keeping Movement and Gazes Readable Across Cuts</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-screen-direction-eyelines/</link>
