@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Transitions Between AI Video Shots: When to Use Hard Cuts, J-Cuts, and Motion Bridges</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-transitions-cuts-bridges/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-transitions-cuts-bridges/</guid>
+    <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Flashy wipe and zoom presets rarely hide a rough seam between AI-generated clips; most edits feel smoother when you default to clean hard cuts, bridge dialogue with J-cuts and L-cuts, and reserve motion bridges for beats that genuinely move the viewer to a new time or place.</description>
+  </item>
   <item>
     <title>Pacing and Shot Duration in AI Video: Matching Cut Rhythm to the Hook, Middle, and Payoff</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-pacing-shot-duration/</link>
