@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Fixing Minor AI Video Artifacts in Post: When to Trim, Mask, or Cut Away Instead of Regenerating</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-fixing-artifacts-in-post/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-fixing-artifacts-in-post/</guid>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Not every warped finger or background shimmer requires burning more credits on another full generation; most minor AI video artifacts can be resolved cleanly in the edit by trimming weak tails, cutting away to an insert, or applying a subtle crop and mask.</description>
+  </item>
   <item>
     <title>Transitions Between AI Video Shots: When to Use Hard Cuts, J-Cuts, and Motion Bridges</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-shot-transitions-cuts-bridges/</link>
