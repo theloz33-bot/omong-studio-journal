@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>AI Video Speed Ramps and Frame Rate Matching: Fixing Floaty Motion in the Edit</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-speed-ramps-frame-rate/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-speed-ramps-frame-rate/</guid>
+    <pubDate>Thu, 24 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Many AI video clips look slightly floaty or sluggish straight out of the generator, even when the framing and lighting are strong. Conforming mixed clips to one base frame rate and using subtle speed adjustments in post tightens motion without introducing optical-flow warping.</description>
+  </item>
   <item>
     <title>Fixing Minor AI Video Artifacts in Post: When to Trim, Mask, or Cut Away Instead of Regenerating</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-fixing-artifacts-in-post/</link>
