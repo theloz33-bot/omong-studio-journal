@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>AI Video Depth of Field and Focus: Keeping the Subject Sharp Across Generated Shots</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-depth-of-field-focus/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-depth-of-field-focus/</guid>
+    <pubDate>Sun, 27 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>AI video shots often look fine on their own but fall apart in a sequence when one clip has a soft, blurred background and the next renders the same room sharp from front to back. Planning depth of field and focus in the prompt, and checking it before the edit, keeps a sequence feeling like it came from one camera.</description>
+  </item>
   <item>
     <title>AI Video B-Roll Libraries and Reusable Shot Banks: Building a Footage Vault Across Episodes</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-b-roll-shot-bank/</link>
