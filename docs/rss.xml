@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 27 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Directing Performance in AI Video: Prompting Expressions and Gestures That Read on a Phone Screen</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-character-performance-expressions/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-character-performance-expressions/</guid>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>AI characters often look right but act wrong: a blank stare on an emotional line, a grin that arrives too early, or hands that wave for no reason. Directing one clear emotion and one readable action per shot, in plain prompt language, makes generated performances easier to read on a small vertical screen.</description>
+  </item>
   <item>
     <title>AI Video Depth of Field and Focus: Keeping the Subject Sharp Across Generated Shots</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-depth-of-field-focus/</link>
