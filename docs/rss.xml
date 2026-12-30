@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Background Extras in AI Video: Directing Crowds Without Losing the Main Character</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-background-extras-crowds/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-background-extras-crowds/</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Background extras in AI video work best as a few separated figures with simple, low-attention movement. Decide where they stand, what they do and how noticeable they are before generating, then check every take for people who merge, disappear or steal focus.</description>
+  </item>
   <item>
     <title>Hands on Products in AI Video: Directing Hand-Object Shots That Hold Up on Screen</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-hands-product-interaction/</link>
