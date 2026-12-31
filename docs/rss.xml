@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Rain, Snow and Wind in AI Video: Directing Weather That Stays Consistent Across Shots</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-weather-rain-snow-wind/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-weather-rain-snow-wind/</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>Weather in AI video reads as part of the scene when the prompt defines its direction, its intensity and its visible effect on the subject. Record those choices and repeat them in every shot of the same sequence.</description>
+  </item>
   <item>
     <title>Background Extras in AI Video: Directing Crowds Without Losing the Main Character</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-background-extras-crowds/</link>
