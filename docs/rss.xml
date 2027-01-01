@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Mirrors and Reflections in AI Video: Directing Reflective Scenes That Read Clearly</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-mirrors-reflections/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-mirrors-reflections/</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>A mirror shot in AI video is easier to direct when the first frame already contains a correct reflection and both the character and the reflection perform the same small action. Review the reflected image separately before choosing a take.</description>
+  </item>
   <item>
     <title>Rain, Snow and Wind in AI Video: Directing Weather That Stays Consistent Across Shots</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-weather-rain-snow-wind/</link>
