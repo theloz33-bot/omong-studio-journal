@@ -6,7 +6,15 @@
   <atom:link href="https://theloz33-bot.github.io/omong-studio-journal/rss.xml" rel="self" type="application/rss+xml"/>
   <description>A working journal from Omong Studio: how AI short-form episodes get made, how music videos are timed to the beat, and how one-file apps get shipped. Real pipelines, no hype.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Flashbacks in AI Video: Directing Memories That Are Easy to Follow</title>
+    <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-flashbacks-memories/</link>
+    <guid isPermaLink="true">https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-flashbacks-memories/</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0000</pubDate>
+    <category>Short-Form Production</category>
+    <description>An AI video flashback is easier to follow when the present scene establishes a clear trigger, the memory uses one consistent visual and sound treatment, and the edit returns to the same present-day setup.</description>
+  </item>
   <item>
     <title>Mirrors and Reflections in AI Video: Directing Reflective Scenes That Read Clearly</title>
     <link>https://theloz33-bot.github.io/omong-studio-journal/posts/ai-video-mirrors-reflections/</link>
